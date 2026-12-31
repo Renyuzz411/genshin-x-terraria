@@ -25,6 +25,10 @@ namespace TeyvatEcho.Core.API
 			Item.maxStack = 1;
 			Item.value = 0;
 			Item.rare = ItemRarityID.Blue;
+			// 关键：原版 ItemSlot 的装备/拖放逻辑只把 Item.accessory=true 的物品当作可放入饰品槽，
+			// 否则右键/拖拽都进不了 FormSlot（实机 19:50 复现：槽在但放不进去）。
+			// 普通饰品栏仍由下面的 CanEquipAccessory(modded) 拦截，契约只会进 modded 槽位。
+			Item.accessory = true;
 		}
 
 		/// <summary>契约只能占用 modded 槽位（形态槽）；原版饰品栏/时装栏一律拒绝（T4.4；API 已核实：CanEquipAccessory 的 modded 参数）。</summary>

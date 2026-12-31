@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
@@ -14,10 +13,8 @@ namespace TeyvatEcho.Core.API
 		public override bool DrawVanitySlot => false;
 		public override bool DrawDyeSlot => false;
 
-		// 显式固定位置（2026-12-31 实机反馈：CustomLocation=null 时 tML 把槽排在右侧饰品列最下方，
-		// 且只在装备页显示，窗口化 1080p 下容易看不到）。改为打开背包即在屏幕上方居中固定显示一个契约格，
-		// 不依赖装备页（源码：customLoc 为真时跳过 EquipPage==0 检查与默认列定位）。
-		public override Vector2? CustomLocation => new Vector2(Main.screenWidth * 0.5f - 24f, 96f);
+		// CustomLocation 保持默认 null：tML 会把槽排在右侧饰品列最下方（用户已知位置）。
+		// 2026-12-31 曾短暂改为固定坐标（因误判"看不到"），实为契约物品缺 Item.accessory=true 放不进去，已恢复默认位置。
 
 		/// <summary>只接受契约；空物品（移出/清空）按 tML 默认语义处理（API 已核实：CanAcceptItem）。</summary>
 		public override bool CanAcceptItem(Item checkItem, AccessorySlotType context)
