@@ -44,7 +44,7 @@
 |---|---|
 | 游戏 | Terraria 1.4.4 |
 | Mod 加载器 | tModLoader **stable**（1.4.4 分支） |
-| 目标框架 | .NET 6 / C# 10 |
+| 目标框架 | .NET 8 / C# 12 |
 
 > tModLoader 的 Terraria 1.4.5 分支仍在移植中，当前不可用。本项目基于 1.4.4 开发。
 

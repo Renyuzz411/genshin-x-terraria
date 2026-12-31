@@ -28,3 +28,7 @@ desktop.ini
 local.properties
 *.secrets.json
 .env
+
+# ---- tML 自动生成（每次构建重建，不提交） ----
+*.csproj
+Properties/

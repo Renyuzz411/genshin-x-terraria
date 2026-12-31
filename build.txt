@@ -1,5 +1,4 @@
-displayName = Teyvat Echo
+displayName = 提瓦特回响
 author = Renyuzz411
 version = 0.1.0
 side = Both
-（内容由AI生成，仅供参考）
