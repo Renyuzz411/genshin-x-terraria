@@ -21,3 +21,8 @@ UI: {
 		BurstReady: Burst Ready [Z]
 	}
 }
+
+Messages: {
+	PaimonFished: "[TeyvatEcho] You fished up a comatose little white-haired girl... Right-click her to wake her up."
+	PaimonWoke: "[TeyvatEcho] Paimon woke up!"
+}

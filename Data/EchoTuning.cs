@@ -31,5 +31,11 @@ namespace TeyvatEcho.Data
 
 		/// <summary>拖拽时距屏幕左右/下边缘的留白（像素）。</summary>
 		public const float HudDragMargin = 2f;
+
+		/// <summary>钓鱼保底：每 N 次成功钓鱼必钓出昏迷的派蒙（测试期暂 2，上线改回 25）。</summary>
+		public const int FishingPityCount = 2;
+
+		/// <summary>钓鱼随机提前触发的分母：1/N 概率提前钓出（暂 50）。</summary>
+		public const int FishingLuckDenominator = 50;
 	}
 }

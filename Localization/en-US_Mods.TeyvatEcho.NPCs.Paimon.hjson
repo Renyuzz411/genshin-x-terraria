@@ -1,0 +1,17 @@
+DisplayName: Paimon
+Greet: Traveler, what can I do for you?
+TalkButton: Talk
+MoreButton: More...
+NextTipButton: Next tip
+BackButton: Back
+MorePrompt: What do you need?
+ConstellationButton: Constellations
+ConstellationWIP: (Constellations are not available yet. Stellar materials will be added in a future update.)
+Tips: {
+	Tip1: To craft a Statue of The Seven you need: Stone x100 + Regional Specialty x5 + Regional Crystal x2.
+	Tip2: You can buy the Hu Tao Contract in my shop (20 gold). Put it in the Form slot at the bottom of the accessory column and press V to activate.
+	Tip3: Hitting enemies, killing enemies and taking damage all build up your Vision energy. When it is full, press Z to unleash your burst.
+	Tip4: Stand within 5 tiles of a Statue of The Seven and press G to resonate with it. Within 20 tiles it will also heal you over time (out of combat).
+	Tip5: While the Traveler form is active, the drop rate of specialties and crystals needed for Statues of The Seven is doubled.
+	Tip6: Different contracts fight differently: Hu Tao bursts in melee, Ganyu charges shots from afar, Furina summons Salon Members... More tips to come!
+}

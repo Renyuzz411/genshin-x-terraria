@@ -1,4 +1,3 @@
-using Terraria.ID;
 using TeyvatEcho.Core.API;
 
 namespace TeyvatEcho.Content.Items
@@ -10,11 +9,5 @@ namespace TeyvatEcho.Content.Items
 	public class Contract_HuTao : FormContractItem
 	{
 		public override string FormKey => "hutao";
-
-		// 临时调试配方（M4 派蒙商店上线后删除）：工作台 + 1 土块 → 胡桃契约，防手滑丢掉
-		public override void AddRecipes()
-		{
-			CreateRecipe().AddIngredient(ItemID.DirtBlock, 1).AddTile(TileID.WorkBenches).Register();
-		}
 	}
 }

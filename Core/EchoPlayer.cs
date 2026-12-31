@@ -77,6 +77,7 @@ namespace TeyvatEcho.Core
 			HudX = -1f;
 			HudY = -1f;
 			ResetSkillRuntime();
+			ResetFishingState();
 		}
 
 		public override void ResetEffects()
@@ -131,11 +132,13 @@ namespace TeyvatEcho.Core
 			tag["refineValues"] = Refinements.Values.ToList();
 
 			tag["resonated"] = ResonatedElements.Select(e => (int)e).ToList();
+			SaveFishing(tag);
 		}
 
 		public override void LoadData(TagCompound tag)
 		{
 			Initialize();
+			LoadFishing(tag);
 
 			if (tag.TryGet("activeForm", out string form)) {
 				ActiveFormKey = form ?? "";
