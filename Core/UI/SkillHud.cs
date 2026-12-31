@@ -11,8 +11,8 @@ using TeyvatEcho.Data;
 namespace TeyvatEcho.Core.UI
 {
 	/// <summary>
-	/// 顶部技能 HUD（ADR-11 口径）：左 E 冷却条 170×14，右大招充能条 210×14，屏幕顶部居中。
-	/// 全 MagicPixel 纯色块 + 文字，无贴图。M2.5。
+	/// 顶部技能 HUD（ADR-11 口径）：左 E 冷却条 170×14，右大招充能条 210×14，默认屏幕顶部居中。
+	/// 全 MagicPixel 纯色块 + 文字，无贴图。M2.5：支持右键拖拽，位置随玩家存档（EchoPlayer.HudX/HudY）。
 	/// </summary>
 	public static class SkillHud
 	{
@@ -26,42 +26,104 @@ namespace TeyvatEcho.Core.UI
 		private static readonly Color ReadyColor = new Color(120, 255, 160);
 		private static readonly Color QFillColor = new Color(255, 205, 90);
 
+		// 拖拽状态（static 仅运行时用，不持久化；位置存 EchoPlayer.HudX/HudY 随玩家存档）
+		private static bool dragging;
+		private static Vector2 dragOffset;
+
 		public static void Draw(SpriteBatch spriteBatch)
 		{
 			if (Main.dedServ || Main.gameMenu) {
+				dragging = false;
 				return;
 			}
 			Player player = Main.LocalPlayer;
 			if (player == null || !player.active || player.dead) {
+				dragging = false;
 				return;
 			}
 			EchoPlayer ep = player.GetModPlayer<EchoPlayer>();
 			if (!ep.FormActive && !EchoTuning.DebugShowHud) {
+				dragging = false;
 				return;
 			}
 
-			int startX = (Main.screenWidth - (EBarWidth + Gap + QBarWidth)) / 2;
-			float y = EchoTuning.HudY;
+			// 位置与鼠标：UI 层坐标统一除以 Main.UIScale（与 InterfaceScaleType.UI 口径一致）
+			float totalW = EBarWidth + Gap + QBarWidth;
+			float screenW = Main.screenWidth / Main.UIScale;
+			float screenH = Main.screenHeight / Main.UIScale;
+			float x = ep.HudX >= 0f ? ep.HudX : (screenW - totalW) / 2f;
+			float y = ep.HudY >= 0f ? ep.HudY : EchoTuning.HudY;
+			Vector2 mouse = new Vector2(Main.mouseX, Main.mouseY) / Main.UIScale;
+
+			// 每帧钳制（防分辨率/UI 缩放变化后跑出屏幕）；窗口极窄 min>max 时用 Math.Min 保底到上限
+			float xMax = screenW - totalW - EchoTuning.HudDragMargin;
+			float yMax = screenH - BarHeight - EchoTuning.HudDragMargin * 2f;
+			x = MathHelper.Clamp(x, Math.Min(EchoTuning.HudDragMargin, xMax), xMax);
+			y = MathHelper.Clamp(y, Math.Min(EchoTuning.HudDragMinY, yMax), yMax);
+
+			// 悬停判定：统一包围盒（两条、条间缝、上方标签都包进去）
+			Rectangle hitBox = new Rectangle((int)(x - 4f), (int)(y - 26f), (int)totalW + 8, BarHeight + 30);
+			bool hover = hitBox.Contains((int)mouse.X, (int)mouse.Y);
+
+			// 右键拖拽（左键不参与）：mouseRight && mouseRightRelease = 右键刚按下（官方惯用法，查后已核实）
+			if (!dragging) {
+				if (hover && Main.mouseRight && Main.mouseRightRelease) {
+					dragging = true;
+					dragOffset = new Vector2(mouse.X - x, mouse.Y - y);
+					Main.mouseRightRelease = false; // 吞掉本次右键，避免同时触发手持物品的右键使用/交互
+				}
+			}
+			else if (!Main.mouseRight) {
+				dragging = false;
+			}
+			else {
+				x = mouse.X - dragOffset.X;
+				y = mouse.Y - dragOffset.Y;
+				x = MathHelper.Clamp(x, Math.Min(EchoTuning.HudDragMargin, xMax), xMax);
+				y = MathHelper.Clamp(y, Math.Min(EchoTuning.HudDragMinY, yMax), yMax);
+				ep.HudX = x;
+				ep.HudY = y;
+			}
+
+			// 悬停或拖拽中：HUD 外围 1px 半透明白色描边（画在面板之前）
+			if (hover || dragging) {
+				DrawHoverOutline(spriteBatch, x, y, totalW);
+			}
 
 			// 左：E 冷却条（冷却中按 剩余/总冷却 从满往左缩；就绪满条绿 + 「就绪」）
 			int remaining = Math.Max(0, ep.SkillECooldown);
 			if (remaining <= 0) {
-				DrawPanel(spriteBatch, startX, y, EBarWidth, BarHeight, "Mods.TeyvatEcho.UI.Hud.SkillELabel", 1f, ReadyColor, Language.GetTextValue("Mods.TeyvatEcho.UI.Hud.Ready"));
+				DrawPanel(spriteBatch, (int)x, y, EBarWidth, BarHeight, "Mods.TeyvatEcho.UI.Hud.SkillELabel", 1f, ReadyColor, Language.GetTextValue("Mods.TeyvatEcho.UI.Hud.Ready"));
 			}
 			else {
 				float ratio = ep.SkillECooldownMax > 0 ? remaining / (float)ep.SkillECooldownMax : 0f;
-				DrawPanel(spriteBatch, startX, y, EBarWidth, BarHeight, "Mods.TeyvatEcho.UI.Hud.SkillELabel", ratio, EFillColor, $"{(int)Math.Ceiling(remaining / 60f)}s");
+				DrawPanel(spriteBatch, (int)x, y, EBarWidth, BarHeight, "Mods.TeyvatEcho.UI.Hud.SkillELabel", ratio, EFillColor, $"{(int)Math.Ceiling(remaining / 60f)}s");
 			}
 
 			// 右：大招充能条（未满显示 x.x / 10；满 10 金色脉动 + 「大招就绪 [Z]」）
 			if (ep.Energy >= EchoTuning.EnergyMax - 0.001f) {
 				float pulse = 0.85f + 0.15f * MathF.Sin(Main.GlobalTimeWrappedHourly * 6f);
-				DrawPanel(spriteBatch, startX + EBarWidth + Gap, y, QBarWidth, BarHeight, "Mods.TeyvatEcho.UI.Hud.BurstLabel", 1f, QFillColor * pulse, Language.GetTextValue("Mods.TeyvatEcho.UI.Hud.BurstReady"));
+				DrawPanel(spriteBatch, (int)(x + EBarWidth + Gap), y, QBarWidth, BarHeight, "Mods.TeyvatEcho.UI.Hud.BurstLabel", 1f, QFillColor * pulse, Language.GetTextValue("Mods.TeyvatEcho.UI.Hud.BurstReady"));
 			}
 			else {
 				float ratio = ep.Energy / EchoTuning.EnergyMax;
-				DrawPanel(spriteBatch, startX + EBarWidth + Gap, y, QBarWidth, BarHeight, "Mods.TeyvatEcho.UI.Hud.BurstLabel", ratio, QFillColor, $"{ep.Energy:0.0} / {EchoTuning.EnergyMax:0}");
+				DrawPanel(spriteBatch, (int)(x + EBarWidth + Gap), y, QBarWidth, BarHeight, "Mods.TeyvatEcho.UI.Hud.BurstLabel", ratio, QFillColor, $"{ep.Energy:0.0} / {EchoTuning.EnergyMax:0}");
 			}
+		}
+
+		/// <summary>HUD 外围 1px 半透明白色描边（上/下/左/右四条 MagicPixel 细矩形），仅悬停/拖拽时画。</summary>
+		private static void DrawHoverOutline(SpriteBatch spriteBatch, float x, float y, float totalW)
+		{
+			Texture2D pixel = TextureAssets.MagicPixel.Value;
+			Color border = Color.White * 0.45f;
+			int ix = (int)(x - 5f);
+			int iy = (int)(y - 27f);
+			int w = (int)totalW + 10;
+			int h = BarHeight + 32;
+			spriteBatch.Draw(pixel, new Rectangle(ix, iy, w, 1), border);
+			spriteBatch.Draw(pixel, new Rectangle(ix, iy + h - 1, w, 1), border);
+			spriteBatch.Draw(pixel, new Rectangle(ix, iy, 1, h), border);
+			spriteBatch.Draw(pixel, new Rectangle(ix + w - 1, iy, 1, h), border);
 		}
 
 		private static void DrawPanel(SpriteBatch spriteBatch, int x, float y, int width, int height, string labelKey, float fillRatio, Color fillColor, string text)

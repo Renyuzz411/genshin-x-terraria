@@ -8,18 +8,10 @@ Common: {
 }
 
 Keybinds: {
-	ToggleForm: {
-		DisplayName: Toggle Form
-	}
-	SkillE: {
-		DisplayName: Skill E
-	}
-	SkillQ: {
-		DisplayName: Burst
-	}
-	ElementSwitch: {
-		DisplayName: Element Switch
-	}
+	ToggleForm.DisplayName: Toggle Form
+	SkillE.DisplayName: Skill E
+	SkillQ.DisplayName: Burst
+	ElementSwitch.DisplayName: Element Switch
 }
 
 UI: {

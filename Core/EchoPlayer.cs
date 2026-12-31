@@ -44,6 +44,12 @@ namespace TeyvatEcho.Core
 		/// <summary>是否持有「星海旅印」。</summary>
 		public bool HasStarSeaSeal;
 
+		/// <summary>HUD 左上角 X（UI 坐标）；负值 = 未自定义，用默认顶部居中。</summary>
+		public float HudX = -1f;
+
+		/// <summary>HUD 左上角 Y（UI 坐标）；负值 = 使用 EchoTuning.HudY。</summary>
+		public float HudY = -1f;
+
 		/// <summary>Q 期间的生命变动量累计，用于芙宁娜气氛值。</summary>
 		public float LifeChangeAccum;
 
@@ -67,6 +73,8 @@ namespace TeyvatEcho.Core
 			HasStarSeaSeal = false;
 			LifeChangeAccum = 0f;
 			LastLifeSnapshot = 0;
+			HudX = -1f;
+			HudY = -1f;
 			ResetSkillRuntime();
 		}
 
@@ -111,6 +119,8 @@ namespace TeyvatEcho.Core
 			tag["activeForm"] = ActiveFormKey;
 			tag["energy"] = Energy;
 			tag["hasSeal"] = HasStarSeaSeal;
+			tag["hudX"] = HudX;
+			tag["hudY"] = HudY;
 
 			// 字典拆成 keys/values 两条列表，避免依赖 TagCompound 对 Dictionary 的序列化支持
 			tag["constKeys"] = Constellations.Keys.ToList();
@@ -134,6 +144,8 @@ namespace TeyvatEcho.Core
 			if (tag.TryGet("hasSeal", out bool hasSeal)) {
 				HasStarSeaSeal = hasSeal;
 			}
+			if (tag.TryGet("hudX", out float hudX)) { HudX = hudX; }
+			if (tag.TryGet("hudY", out float hudY)) { HudY = hudY; }
 
 			ReadIntMap(tag, "constKeys", "constValues", Constellations);
 			ReadIntMap(tag, "refineKeys", "refineValues", Refinements);

@@ -28,5 +28,11 @@ namespace TeyvatEcho.Data
 
 		/// <summary>HUD 距屏幕顶距离（16 贴顶导致标签被裁，实测下调到 56；与 Boss 条重叠时再调）。</summary>
 		public const float HudY = 56f;
+
+		/// <summary>拖拽时 HUD 纵坐标下限（保证条上方标签不被屏幕上沿裁切）。</summary>
+		public const float HudDragMinY = 24f;
+
+		/// <summary>拖拽时距屏幕左右/下边缘的留白（像素）。</summary>
+		public const float HudDragMargin = 2f;
 	}
 }

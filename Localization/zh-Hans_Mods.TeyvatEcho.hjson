@@ -8,18 +8,10 @@ Common: {
 }
 
 Keybinds: {
-	ToggleForm: {
-		DisplayName: 切换形态
-	}
-	SkillE: {
-		DisplayName: 技能 E
-	}
-	SkillQ: {
-		DisplayName: 大招
-	}
-	ElementSwitch: {
-		DisplayName: 切换元素
-	}
+	ToggleForm.DisplayName: 切换形态
+	SkillE.DisplayName: 技能 E
+	SkillQ.DisplayName: 大招
+	ElementSwitch.DisplayName: 切换元素
 }
 
 UI: {
