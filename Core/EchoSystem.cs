@@ -1,14 +1,14 @@
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework.Input;
 using Terraria;
-using Terraria.GameContent;
-using Terraria.GameInput;
 using Terraria.ModLoader;
+using Terraria.UI;
+using TeyvatEcho.Core.UI;
 
 namespace TeyvatEcho.Core
 {
 	/// <summary>
-	/// 全局系统：键位注册与能量条绘制。
+	/// 全局系统：键位注册与顶部 HUD 绘制入口（HUD 本体在 Core/UI/SkillHud.cs，M2.5）。
 	/// </summary>
 	public class EchoSystem : ModSystem
 	{
@@ -16,11 +16,6 @@ namespace TeyvatEcho.Core
 		public static ModKeybind SkillEKey;
 		public static ModKeybind SkillQKey;
 		public static ModKeybind ElementSwitchKey;
-
-		private const int BarX = 30;
-		private const int BarOffsetFromBottom = 130;
-		private const int BarWidth = 120;
-		private const int BarHeight = 12;
 
 		public override void Load()
 		{
@@ -39,36 +34,12 @@ namespace TeyvatEcho.Core
 			ElementSwitchKey = null;
 		}
 
-		public override void PostDrawInterface(SpriteBatch spriteBatch)
+		public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers)
 		{
-			// 专用服务器没有界面，必须先拦截
-			if (Main.dedServ || Main.gameMenu) {
-				return;
-			}
-
-			Player player = Main.LocalPlayer;
-			if (player == null || !player.active) {
-				return;
-			}
-
-			EchoPlayer echoPlayer = player.GetModPlayer<EchoPlayer>();
-			if (!echoPlayer.FormActive) {
-				return;
-			}
-
-			Texture2D pixel = TextureAssets.MagicPixel.Value;
-			int x = BarX;
-			int y = Main.screenHeight - BarOffsetFromBottom;
-
-			// 外框 + 内底色
-			spriteBatch.Draw(pixel, new Rectangle(x, y, BarWidth + 2, BarHeight + 2), Color.Black * 0.85f);
-			spriteBatch.Draw(pixel, new Rectangle(x + 1, y + 1, BarWidth, BarHeight), new Color(38, 38, 46) * 0.95f);
-
-			float ratio = MathHelper.Clamp(echoPlayer.Energy / 100f, 0f, 1f);
-			int fillWidth = (int)(BarWidth * ratio);
-			if (fillWidth > 0) {
-				spriteBatch.Draw(pixel, new Rectangle(x + 1, y + 1, fillWidth, BarHeight), new Color(120, 200, 255));
-			}
+			layers.Insert(0, new LegacyGameInterfaceLayer(
+				"TeyvatEcho: Skill HUD",
+				() => { SkillHud.Draw(Main.spriteBatch); return true; },
+				InterfaceScaleType.UI));
 		}
 	}
 }

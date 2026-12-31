@@ -1,23 +1,26 @@
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameInput;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using TeyvatEcho.Core.API;
 using TeyvatEcho.Data;
 
 namespace TeyvatEcho.Core
 {
 	/// <summary>
 	/// 玩家状态中心：形态、能量、冷却、命座、精炼、共鸣元素。
-	/// M1 阶段只做字段容器与占位响应，具体形态效果在 M3 之后逐步接入。
+	/// R2：技能运行时（E/Q 槽实例、计时、回能钩子）拆分至 EchoPlayer.Skills.cs（partial）。
 	/// </summary>
-	public class EchoPlayer : ModPlayer
+	public partial class EchoPlayer : ModPlayer
 	{
 		/// <summary>当前激活的形态 Key，空字符串表示未激活。</summary>
 		public string ActiveFormKey = "";
 
-		/// <summary>神之眼能量，0~100。</summary>
+		/// <summary>神之眼能量，0~10 充能点（EchoTuning.EnergyMax，ADR-11）。</summary>
 		public float Energy;
 
 		/// <summary>E 技能剩余冷却帧数。</summary>
@@ -64,28 +67,23 @@ namespace TeyvatEcho.Core
 			HasStarSeaSeal = false;
 			LifeChangeAccum = 0f;
 			LastLifeSnapshot = 0;
+			ResetSkillRuntime();
 		}
 
 		public override void ResetEffects()
 		{
-			// 每帧临时修正的清理位。M10 处理胡桃生命上限减益时在此补齐
+			// 每帧临时修正的清理位。M10 处理胡桃 E 扣血 / 芙宁娜扣血规则时在此补齐
 		}
 
 		public override void PostUpdateEquips()
 		{
-			if (Energy < 0f) {
-				Energy = 0f;
-			}
-			else if (Energy > 100f) {
-				Energy = 100f;
-			}
-
 			if (SkillECooldown > 0) {
 				SkillECooldown--;
 			}
 			if (SkillQCooldown > 0) {
 				SkillQCooldown--;
 			}
+			TickSkills();
 		}
 
 		public override void ProcessTriggers(TriggersSet triggersSet)
@@ -95,16 +93,16 @@ namespace TeyvatEcho.Core
 			}
 
 			if (EchoSystem.ToggleFormKey != null && EchoSystem.ToggleFormKey.JustPressed) {
-				Main.NewText("[TeyvatEcho] 形态切换 (M1 占位)", 200, 220, 255);
+				Main.NewText(Language.GetTextValue("Mods.TeyvatEcho.Common.Placeholder.Form"), 200, 220, 255);
 			}
 			if (EchoSystem.SkillEKey != null && EchoSystem.SkillEKey.JustPressed) {
-				Main.NewText("[TeyvatEcho] E 技能 (M1 占位)", 200, 220, 255);
+				TryCast(SkillSlot.E);
 			}
 			if (EchoSystem.SkillQKey != null && EchoSystem.SkillQKey.JustPressed) {
-				Main.NewText("[TeyvatEcho] Q 技能 (M1 占位)", 200, 220, 255);
+				TryCast(SkillSlot.Q);
 			}
 			if (EchoSystem.ElementSwitchKey != null && EchoSystem.ElementSwitchKey.JustPressed) {
-				Main.NewText("[TeyvatEcho] 元素切换 (M1 占位)", 200, 220, 255);
+				Main.NewText(Language.GetTextValue("Mods.TeyvatEcho.Common.Placeholder.Element"), 200, 220, 255);
 			}
 		}
 
@@ -131,7 +129,7 @@ namespace TeyvatEcho.Core
 				ActiveFormKey = form ?? "";
 			}
 			if (tag.TryGet("energy", out float energy)) {
-				Energy = energy;
+				Energy = MathHelper.Clamp(energy, 0f, EchoTuning.EnergyMax);
 			}
 			if (tag.TryGet("hasSeal", out bool hasSeal)) {
 				HasStarSeaSeal = hasSeal;

@@ -1,1 +1,32 @@
 DisplayName: Teyvat Echo
+
+Common: {
+	Placeholder: {
+		Form: "[TeyvatEcho] Skill switch (placeholder)"
+		Element: "[TeyvatEcho] Element switch (placeholder)"
+	}
+}
+
+Keybinds: {
+	ToggleForm: {
+		DisplayName: Toggle Form
+	}
+	SkillE: {
+		DisplayName: Skill E
+	}
+	SkillQ: {
+		DisplayName: Burst
+	}
+	ElementSwitch: {
+		DisplayName: Element Switch
+	}
+}
+
+UI: {
+	Hud: {
+		SkillELabel: E Skill
+		BurstLabel: Burst Charge
+		Ready: Ready
+		BurstReady: Burst Ready [Z]
+	}
+}

@@ -1,1 +1,32 @@
 DisplayName: 提瓦特回响
+
+Common: {
+	Placeholder: {
+		Form: "[TeyvatEcho] 形态切换（占位）"
+		Element: "[TeyvatEcho] 元素切换（占位）"
+	}
+}
+
+Keybinds: {
+	ToggleForm: {
+		DisplayName: 切换形态
+	}
+	SkillE: {
+		DisplayName: 技能 E
+	}
+	SkillQ: {
+		DisplayName: 大招
+	}
+	ElementSwitch: {
+		DisplayName: 切换元素
+	}
+}
+
+UI: {
+	Hud: {
+		SkillELabel: E 技能
+		BurstLabel: 大招充能
+		Ready: 就绪
+		BurstReady: 大招就绪 [Z]
+	}
+}
