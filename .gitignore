@@ -1,0 +1,30 @@
+# ---- tModLoader 编译产物 ----
+bin/
+obj/
+build/
+*.tmod
+*.tmod.bak
+.repopack/
+
+# ---- IDE ----
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.csproj.user
+
+# ---- 系统文件 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- 日志与临时 ----
+*.log
+*.tmp
+*.bak
+
+# ---- 本地配置（含个人路径/密钥，不提交） ----
+local.properties
+*.secrets.json
+.env
