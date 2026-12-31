@@ -2,7 +2,6 @@ DisplayName: Teyvat Echo
 
 Common: {
 	Placeholder: {
-		Form: "[TeyvatEcho] Skill switch (placeholder)"
 		Element: "[TeyvatEcho] Element switch (placeholder)"
 	}
 }

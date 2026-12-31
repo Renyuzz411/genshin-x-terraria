@@ -42,7 +42,7 @@ namespace TeyvatEcho.Core.UI
 				return;
 			}
 			EchoPlayer ep = player.GetModPlayer<EchoPlayer>();
-			if (!ep.FormActive && !EchoTuning.DebugShowHud) {
+			if (!ep.FormActive) {
 				dragging = false;
 				return;
 			}

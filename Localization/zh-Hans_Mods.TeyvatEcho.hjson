@@ -2,7 +2,6 @@ DisplayName: 提瓦特回响
 
 Common: {
 	Placeholder: {
-		Form: "[TeyvatEcho] 形态切换（占位）"
 		Element: "[TeyvatEcho] 元素切换（占位）"
 	}
 }

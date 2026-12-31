@@ -23,9 +23,6 @@ namespace TeyvatEcho.Data
 		/// <summary>大招默认消耗：满充能才能放。</summary>
 		public const int BurstCostDefault = 10;
 
-		/// <summary>临时：无形态也显示 HUD（M3 改 false 并删除）。</summary>
-		public const bool DebugShowHud = true;
-
 		/// <summary>HUD 距屏幕顶距离（16 贴顶导致标签被裁，实测下调到 56；与 Boss 条重叠时再调）。</summary>
 		public const float HudY = 56f;
 

@@ -1,0 +1,29 @@
+using System.Collections.Generic;
+
+namespace TeyvatEcho.Data
+{
+	/// <summary>
+	/// 形态注册表（M3 冻结 5 键，勿改拼写；M8 接真技能时仍以此为唯一入口）。
+	/// </summary>
+	public static class FormRegistry
+	{
+		private static readonly Dictionary<string, FormDefinition> Forms = new Dictionary<string, FormDefinition>
+		{
+			["traveler_aether"] = new FormDefinition("traveler_aether"),
+			["traveler_lumine"] = new FormDefinition("traveler_lumine"),
+			["hutao"] = new FormDefinition("hutao"),
+			["ganyu"] = new FormDefinition("ganyu"),
+			["furina"] = new FormDefinition("furina"),
+		};
+
+		/// <summary>按 Key 查形态定义；null/空/不在表里都安全返回 false。</summary>
+		public static bool TryGet(string key, out FormDefinition def)
+		{
+			def = null;
+			if (string.IsNullOrEmpty(key)) {
+				return false;
+			}
+			return Forms.TryGetValue(key, out def);
+		}
+	}
+}

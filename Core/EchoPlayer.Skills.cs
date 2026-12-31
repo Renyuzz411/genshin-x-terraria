@@ -57,6 +57,10 @@ namespace TeyvatEcho.Core
 		/// </summary>
 		public bool TryCast(SkillSlot slot)
 		{
+			// M3：未激活形态不能施放技能（静默）
+			if (!FormActive) {
+				return false;
+			}
 			ISkill skill = GetSkillInstance(slot);
 			if (skill == null) {
 				return false;
@@ -107,6 +111,21 @@ namespace TeyvatEcho.Core
 					ActiveSkillQ = null;
 					SkillQTimer = 0;
 				}
+			}
+		}
+
+		/// <summary>中断进行中的技能（取消形态时调用）：OnEnd → 清空 → 计时归零；不碰冷却及其 Max。</summary>
+		public void CancelActiveSkills()
+		{
+			if (ActiveSkillE != null) {
+				ActiveSkillE.OnEnd(Player, this);
+				ActiveSkillE = null;
+				SkillETimer = 0;
+			}
+			if (ActiveSkillQ != null) {
+				ActiveSkillQ.OnEnd(Player, this);
+				ActiveSkillQ = null;
+				SkillQTimer = 0;
 			}
 		}
 

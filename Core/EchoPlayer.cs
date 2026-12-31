@@ -63,6 +63,7 @@ namespace TeyvatEcho.Core
 		{
 			// 字典与集合必须在这里重新 new，否则切换世界会残留上一个世界的数据
 			ActiveFormKey = "";
+			EquippedFormKey = "";
 			Energy = 0f;
 			SkillECooldown = 0;
 			SkillQCooldown = 0;
@@ -85,6 +86,7 @@ namespace TeyvatEcho.Core
 
 		public override void PostUpdateEquips()
 		{
+			UpdateFormState();
 			if (SkillECooldown > 0) {
 				SkillECooldown--;
 			}
@@ -101,7 +103,7 @@ namespace TeyvatEcho.Core
 			}
 
 			if (EchoSystem.ToggleFormKey != null && EchoSystem.ToggleFormKey.JustPressed) {
-				Main.NewText(Language.GetTextValue("Mods.TeyvatEcho.Common.Placeholder.Form"), 200, 220, 255);
+				ToggleForm();
 			}
 			if (EchoSystem.SkillEKey != null && EchoSystem.SkillEKey.JustPressed) {
 				TryCast(SkillSlot.E);
