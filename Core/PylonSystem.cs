@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent.Events;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using TeyvatEcho.Content.Tiles.Pylons;
@@ -17,8 +18,8 @@ namespace TeyvatEcho.Core
 			return new Vector2(topLeft.X + 3.5f, topLeft.Y + 10f);
 		}
 
-		/// <summary>玩家是否在任意一座已放置神像的传送范围内（EchoTuning.PylonTeleportRange 格）。</summary>
-		public static bool IsPlayerNearAnyPylon(Player player)
+		/// <summary>玩家是否在任意一座已放置神像的 range 格内。</summary>
+		public static bool IsPlayerWithinAnyPylon(Player player, float range)
 		{
 			EchoWorld world = EchoWorld.Instance;
 			Vector2 playerTile = player.Center / 16f;
@@ -26,9 +27,32 @@ namespace TeyvatEcho.Core
 				if (!world.HasPylon((TravelerElement)e)) {
 					continue;
 				}
-				if (Vector2.Distance(playerTile, PylonCenter(world.PylonByElement[e])) <= EchoTuning.PylonTeleportRange) {
+				if (Vector2.Distance(playerTile, PylonCenter(world.PylonByElement[e])) <= range) {
 					return true;
 				}
+			}
+			return false;
+		}
+
+		public static bool IsPlayerNearAnyPylon(Player player)
+		{
+			return IsPlayerWithinAnyPylon(player, EchoTuning.PylonTeleportRange);
+		}
+
+		/// <summary>回血失效条件：Boss 存活 / 入侵 / 日食 / 血月 / 南瓜月 / 霜月 / 撒旦军队。</summary>
+		public static bool IsHealBlocked()
+		{
+			if (Main.eclipse || Main.bloodMoon || Main.pumpkinMoon || Main.snowMoon) {
+				return true;
+			}
+			if (Main.invasionType > 0) {
+				return true;
+			}
+			if (DD2Event.Ongoing) {
+				return true;
+			}
+			if (Main.CurrentFrameFlags.AnyActiveBossNPC) {
+				return true;
 			}
 			return false;
 		}

@@ -133,6 +133,8 @@ namespace TeyvatEcho.Content.NPCs
 		{
 			NPCShop shop = new NPCShop(Type, "PaimonShop");
 			shop.Add(new Item(ModContent.ItemType<Contract_HuTao>()) { shopCustomPrice = Item.buyPrice(gold: 20) });
+			shop.Add(new Item(ModContent.ItemType<Contract_Aether>()) { shopCustomPrice = Item.buyPrice(gold: 8) });
+			shop.Add(new Item(ModContent.ItemType<Contract_Lumine>()) { shopCustomPrice = Item.buyPrice(gold: 8) });
 			shop.Add(new Item(ModContent.ItemType<Consumable_HealPotion>()) { shopCustomPrice = Item.buyPrice(silver: 50) });
 			shop.Register();
 		}

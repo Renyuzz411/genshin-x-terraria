@@ -58,5 +58,17 @@ namespace TeyvatEcho.Data
 
 		/// <summary>神像传送可用范围（格）：玩家须在某座已放置神像该距离内才能从地图传送（暂定 20 格）。</summary>
 		public const float PylonTeleportRange = 20f;
+
+		/// <summary>神像回血半径（格）：玩家须在某座已放置神像该距离内才回血（暂定 20 格）。</summary>
+		public const float PylonHealRange = 20f;
+
+		/// <summary>神像回血速度：每秒回复生命值（+40 HP/s）。</summary>
+		public const float PylonHealPerSecond = 40f;
+
+		/// <summary>与神像共鸣的判定距离（格）：玩家须站在神像该距离内按 G。</summary>
+		public const float PylonResonateRange = 5f;
+
+		/// <summary>旅行者形态激活时的采集掉率倍率（×2）。</summary>
+		public const float TravelerDropMultiplier = 2f;
 	}
 }

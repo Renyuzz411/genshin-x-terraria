@@ -1,16 +1,10 @@
 DisplayName: Teyvat Echo
 
-Common: {
-	Placeholder: {
-		Element: "[TeyvatEcho] Element switch (placeholder)"
-	}
-}
-
 Keybinds: {
 	ToggleForm.DisplayName: Toggle Form
 	SkillE.DisplayName: Skill E
 	SkillQ.DisplayName: Burst
-	ElementSwitch.DisplayName: Element Switch
+	ElementSwitch.DisplayName: Resonate with Statue
 }
 
 UI: {
@@ -27,6 +21,20 @@ Messages: {
 	PaimonWoke: "[TeyvatEcho] Paimon woke up!"
 	PylonCooldown: "Statue teleport is on cooldown"
 	PylonTooFar: "Must be near a statue to teleport"
+	ResonateNeedTraveler: "Activate the Traveler contract to resonate with a statue"
+	ResonateNoPylon: "No placed statue within 5 tiles"
+	ResonateOk: "Resonated: {0} element"
+	ResonateDormant: "Resonated: {0} element (skill not yet awakened)"
+}
+
+Elements: {
+	Anemo: Anemo
+	Geo: Geo
+	Electro: Electro
+	Dendro: Dendro
+	Hydro: Hydro
+	Pyro: Pyro
+	Cryo: Cryo
 }
 
 Tiles: {

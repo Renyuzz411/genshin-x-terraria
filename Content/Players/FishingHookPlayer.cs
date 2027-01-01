@@ -37,7 +37,7 @@ namespace TeyvatEcho.Content.Players
 			}
 
 			// 枫丹水下特产：12% 概率把本次钓获物替换为 1 个特产（走原版 itemDrop，和鱼/宝匣一样收杆时钓上来）
-			if (itemDrop > 0 && Main.rand.NextFloat() < EchoTuning.DropRateHydroSpecialFishing) {
+			if (itemDrop > 0 && Main.rand.NextFloat() < EchoTuning.DropRateHydroSpecialFishing * ep.GatheringDropMultiplier()) {
 				itemDrop = ModContent.ItemType<HydroSpecial>();
 			}
 		}

@@ -3,6 +3,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TeyvatEcho.Content.Items.Materials;
+using TeyvatEcho.Core;
 using TeyvatEcho.Data;
 
 namespace TeyvatEcho.Content.Tiles
@@ -63,8 +64,11 @@ namespace TeyvatEcho.Content.Tiles
 					break;
 			}
 
-			if (dropType > 0 && chance > 0f && Main.rand.NextFloat() < chance) {
-				Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 16, 16, dropType);
+			if (dropType > 0 && chance > 0f) {
+				float mult = Main.LocalPlayer.GetModPlayer<EchoPlayer>().GatheringDropMultiplier();
+				if (Main.rand.NextFloat() < chance * mult) {
+					Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 16, 16, dropType);
+				}
 			}
 		}
 	}

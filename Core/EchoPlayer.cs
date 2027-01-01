@@ -79,6 +79,7 @@ namespace TeyvatEcho.Core
 			ResetSkillRuntime();
 			ResetFishingState();
 			PylonTeleportCooldown = 0;
+			PylonHealAccumulator = 0f;
 		}
 
 		public override void ResetEffects()
@@ -114,7 +115,7 @@ namespace TeyvatEcho.Core
 				TryCast(SkillSlot.Q);
 			}
 			if (EchoSystem.ElementSwitchKey != null && EchoSystem.ElementSwitchKey.JustPressed) {
-				Main.NewText(Language.GetTextValue("Mods.TeyvatEcho.Common.Placeholder.Element"), 200, 220, 255);
+				TryResonate();
 			}
 		}
 
@@ -133,6 +134,7 @@ namespace TeyvatEcho.Core
 			tag["refineValues"] = Refinements.Values.ToList();
 
 			tag["resonated"] = ResonatedElements.Select(e => (int)e).ToList();
+			tag["currentElement"] = CurrentElement.HasValue ? (int)CurrentElement.Value : -1;
 			SaveFishing(tag);
 		}
 
@@ -160,6 +162,9 @@ namespace TeyvatEcho.Core
 				foreach (int value in resonated) {
 					ResonatedElements.Add((TravelerElement)value);
 				}
+			}
+			if (tag.TryGet("currentElement", out int currentElement)) {
+				CurrentElement = currentElement >= 0 && currentElement < 7 ? (TravelerElement?)currentElement : null;
 			}
 		}
 

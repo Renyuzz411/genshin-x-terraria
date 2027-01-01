@@ -1,3 +1,12 @@
+Contract_Aether: {
+	DisplayName: Traveler Contract (Aether)
+	Tooltip: Equip in the Form slot and press V to activate; while active, press G near a statue to resonate and double gathering drop rates
+}
+Contract_Lumine: {
+	DisplayName: Traveler Contract (Lumine)
+	Tooltip: Equip in the Form slot and press V to activate; while active, press G near a statue to resonate and double gathering drop rates
+}
+
 PylonItem_Anemo: {
 	DisplayName: Anemo Statue
 	Tooltip: Only one of each statue may be placed per world; right-click a statue or open the map and click a statue icon to teleport

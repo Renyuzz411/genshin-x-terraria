@@ -25,5 +25,11 @@ namespace TeyvatEcho.Data
 			}
 			return Forms.TryGetValue(key, out def);
 		}
+
+		/// <summary>是否为旅行者形态 Key（空/荧）。</summary>
+		public static bool IsTraveler(string key)
+		{
+			return key == "traveler_aether" || key == "traveler_lumine";
+		}
 	}
 }

@@ -1,3 +1,12 @@
+Contract_Aether: {
+	DisplayName: 旅行者契约（空）
+	Tooltip: 装备到形态槽后按 V 激活；激活后可在神像 5 格内按 G 共鸣，并让采集掉率翻倍
+}
+Contract_Lumine: {
+	DisplayName: 旅行者契约（荧）
+	Tooltip: 装备到形态槽后按 V 激活；激活后可在神像 5 格内按 G 共鸣，并让采集掉率翻倍
+}
+
 PylonItem_Anemo: {
 	DisplayName: 风神像
 	Tooltip: 世界中每种神像只能放置一座；右键神像或打开地图，点击地图上的神像图标即可传送

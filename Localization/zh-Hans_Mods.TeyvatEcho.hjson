@@ -1,16 +1,10 @@
 DisplayName: 提瓦特回响
 
-Common: {
-	Placeholder: {
-		Element: "[TeyvatEcho] 元素切换（占位）"
-	}
-}
-
 Keybinds: {
 	ToggleForm.DisplayName: 切换形态
 	SkillE.DisplayName: 技能 E
 	SkillQ.DisplayName: 大招
-	ElementSwitch.DisplayName: 切换元素
+	ElementSwitch.DisplayName: 与神像共鸣
 }
 
 UI: {
@@ -27,6 +21,20 @@ Messages: {
 	PaimonWoke: "[TeyvatEcho] 派蒙醒了过来！"
 	PylonCooldown: "神像传送冷却中……"
 	PylonTooFar: "需要靠近一座神像才能传送"
+	ResonateNeedTraveler: "需要先激活旅行者契约才能与神像共鸣"
+	ResonateNoPylon: "附近 5 格内没有已放置的神像"
+	ResonateOk: "已共鸣：{0}元素"
+	ResonateDormant: "已共鸣：{0}元素（技能尚未觉醒）"
+}
+
+Elements: {
+	Anemo: 风
+	Geo: 岩
+	Electro: 雷
+	Dendro: 草
+	Hydro: 水
+	Pyro: 火
+	Cryo: 冰
 }
 
 Tiles: {

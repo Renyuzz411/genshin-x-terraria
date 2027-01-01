@@ -2,6 +2,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using TeyvatEcho.Content.Items.Materials;
+using TeyvatEcho.Core;
 using TeyvatEcho.Data;
 
 namespace TeyvatEcho.Content.NPCs
@@ -48,7 +49,7 @@ namespace TeyvatEcho.Content.NPCs
 				dropType = ModContent.ItemType<AnemoCrystal>(); // 其余（地表森林等）：风 3%
 			}
 
-			if (Main.rand.NextFloat() < chance) {
+			if (Main.rand.NextFloat() < chance * p.GetModPlayer<EchoPlayer>().GatheringDropMultiplier()) {
 				Item.NewItem(npc.GetSource_Loot(), (int)npc.position.X, (int)npc.position.Y, npc.width, npc.height, dropType);
 			}
 		}
