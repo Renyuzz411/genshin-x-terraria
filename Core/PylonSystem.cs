@@ -8,62 +8,77 @@ using TeyvatEcho.Data;
 
 namespace TeyvatEcho.Core
 {
-	/// <summary>M5-B 七天神像传送：按 TravelerElement 顺序循环找下一座已放置神像。</summary>
+	/// <summary>M5-B：七天神像的晶塔式传送（地图点击任意已放置神像图标）。</summary>
 	public static class PylonSystem
 	{
-		/// <summary>从 from 起按元素顺序（步进 1..6，跳过自己）找第一座已放置的神像。</summary>
-		public static bool TryGetNextPylon(TravelerElement from, out TravelerElement target)
+		/// <summary>神像在地图图标/传送目标意义上的中心（tile 坐标）：7 宽 20 高 → 左上角 + (3.5, 10)。</summary>
+		public static Vector2 PylonCenter(Point16 topLeft)
+		{
+			return new Vector2(topLeft.X + 3.5f, topLeft.Y + 10f);
+		}
+
+		/// <summary>玩家是否在任意一座已放置神像的传送范围内（EchoTuning.PylonTeleportRange 格）。</summary>
+		public static bool IsPlayerNearAnyPylon(Player player)
 		{
 			EchoWorld world = EchoWorld.Instance;
-			for (int step = 1; step < 7; step++) {
-				TravelerElement e = (TravelerElement)(((int)from + step) % 7);
-				if (world.HasPylon(e)) {
-					target = e;
+			Vector2 playerTile = player.Center / 16f;
+			for (int e = 0; e < 7; e++) {
+				if (!world.HasPylon((TravelerElement)e)) {
+					continue;
+				}
+				if (Vector2.Distance(playerTile, PylonCenter(world.PylonByElement[e])) <= EchoTuning.PylonTeleportRange) {
 					return true;
 				}
 			}
-			target = from;
 			return false;
 		}
 
-		/// <summary>右键神像 → 传送到下一座（10s 冷却；失败用 CombatText 提示）。</summary>
-		public static void TeleportToNext(Player player, TravelerElement from)
+		/// <summary>右键神像：打开全屏地图并把视图对到玩家（像晶塔那样，在地图上点图标传送）。</summary>
+		public static void OpenMap(Player player)
+		{
+			Main.mapFullscreen = true;
+			Main.mapFullscreenPos = new Vector2(player.Center.X / 16f, player.Center.Y / 16f);
+		}
+
+		/// <summary>传送到指定元素的已放置神像（由地图图标点击调用）。返回是否成功。</summary>
+		public static bool TryTeleportTo(Player player, TravelerElement target)
 		{
 			EchoPlayer ep = player.GetModPlayer<EchoPlayer>();
 			if (ep.PylonTeleportCooldown > 0) {
 				CombatText.NewText(player.getRect(), new Color(255, 160, 140), Language.GetTextValue("Mods.TeyvatEcho.Messages.PylonCooldown"));
-				return;
+				return false;
 			}
-			if (!TryGetNextPylon(from, out TravelerElement target)) {
-				CombatText.NewText(player.getRect(), new Color(255, 210, 140), Language.GetTextValue("Mods.TeyvatEcho.Messages.PylonNoOther"));
-				return;
+			if (!IsPlayerNearAnyPylon(player)) {
+				CombatText.NewText(player.getRect(), new Color(255, 210, 140), Language.GetTextValue("Mods.TeyvatEcho.Messages.PylonTooFar"));
+				return false;
 			}
 
 			EchoWorld world = EchoWorld.Instance;
+			if (!world.HasPylon(target)) {
+				return false;
+			}
 			Point16 pos = world.PylonByElement[(int)target];
-
-			// 防护：目标格已不是神像（被炸掉/被移除）→ 清登记并提示
 			if (!WorldGen.InWorld(pos.X, pos.Y)) {
 				world.ClearPylon(target);
-				CombatText.NewText(player.getRect(), new Color(255, 210, 140), Language.GetTextValue("Mods.TeyvatEcho.Messages.PylonNoOther"));
-				return;
+				return false;
 			}
 			Tile tile = Main.tile[pos.X, pos.Y];
 			if (!tile.HasTile || !(TileLoader.GetTile(tile.TileType) is PylonTileBase)) {
 				world.ClearPylon(target);
-				CombatText.NewText(player.getRect(), new Color(255, 210, 140), Language.GetTextValue("Mods.TeyvatEcho.Messages.PylonNoOther"));
-				return;
+				return false;
 			}
 
-			// 落点：神像底部中间列正下方地面（神像 7 宽 20 高，底部中间列 = pos.X + 3，底边下一行 = pos.Y + 20）
+			// 落点：神像底部中间列正下方地面（7 宽 20 高：底部中间列 = pos.X + 3，底边下一行 = pos.Y + 20）
 			Vector2 dest = new Vector2((pos.X + 3) * 16 + 8 - player.width / 2f, (pos.Y + 20) * 16 - player.height);
 			player.position = dest;
 			player.velocity = Vector2.Zero;
 			player.fallStart = (int)(dest.Y / 16f);
 			ep.PylonTeleportCooldown = EchoTuning.PylonTeleportCooldown;
+			Main.mapFullscreen = false;
 
 			string targetName = Language.GetTextValue($"Mods.TeyvatEcho.Items.PylonItem_{target}.DisplayName");
 			CombatText.NewText(player.getRect(), new Color(180, 240, 255), Language.GetTextValue("Mods.TeyvatEcho.Tiles.Pylon.TeleportTo", targetName));
+			return true;
 		}
 	}
 }

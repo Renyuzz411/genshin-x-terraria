@@ -69,13 +69,19 @@ namespace TeyvatEcho.Content.Tiles.Pylons
 			EchoWorld.Instance.ClearPylon(Element);
 		}
 
+		public override bool CanPlace(int i, int j)
+		{
+			// 每种神像一个世界最多放一座（已有同元素神像时拒绝放置）
+			return !EchoWorld.Instance.HasPylon(Element);
+		}
+
 		public override bool RightClick(int i, int j)
 		{
 			Player player = Main.LocalPlayer;
 			if (player.whoAmI != Main.myPlayer) {
 				return false;
 			}
-			PylonSystem.TeleportToNext(player, Element);
+			PylonSystem.OpenMap(player);
 			return true;
 		}
 

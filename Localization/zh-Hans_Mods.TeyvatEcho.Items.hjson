@@ -1,23 +1,30 @@
 PylonItem_Anemo: {
 	DisplayName: 风神像
+	Tooltip: 世界中每种神像只能放置一座；右键神像或打开地图，点击地图上的神像图标即可传送
 }
 PylonItem_Geo: {
 	DisplayName: 岩神像
+	Tooltip: 世界中每种神像只能放置一座；右键神像或打开地图，点击地图上的神像图标即可传送
 }
 PylonItem_Electro: {
 	DisplayName: 雷神像
+	Tooltip: 世界中每种神像只能放置一座；右键神像或打开地图，点击地图上的神像图标即可传送
 }
 PylonItem_Dendro: {
 	DisplayName: 草神像
+	Tooltip: 世界中每种神像只能放置一座；右键神像或打开地图，点击地图上的神像图标即可传送
 }
 PylonItem_Hydro: {
 	DisplayName: 水神像
+	Tooltip: 世界中每种神像只能放置一座；右键神像或打开地图，点击地图上的神像图标即可传送
 }
 PylonItem_Pyro: {
 	DisplayName: 火神像
+	Tooltip: 世界中每种神像只能放置一座；右键神像或打开地图，点击地图上的神像图标即可传送
 }
 PylonItem_Cryo: {
 	DisplayName: 冰神像
+	Tooltip: 世界中每种神像只能放置一座；右键神像或打开地图，点击地图上的神像图标即可传送
 }
 
 AnemoCrystal: {

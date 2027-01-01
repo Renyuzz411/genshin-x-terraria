@@ -1,23 +1,30 @@
 PylonItem_Anemo: {
 	DisplayName: Anemo Statue
+	Tooltip: Only one of each statue may be placed per world; right-click a statue or open the map and click a statue icon to teleport
 }
 PylonItem_Geo: {
 	DisplayName: Geo Statue
+	Tooltip: Only one of each statue may be placed per world; right-click a statue or open the map and click a statue icon to teleport
 }
 PylonItem_Electro: {
 	DisplayName: Electro Statue
+	Tooltip: Only one of each statue may be placed per world; right-click a statue or open the map and click a statue icon to teleport
 }
 PylonItem_Dendro: {
 	DisplayName: Dendro Statue
+	Tooltip: Only one of each statue may be placed per world; right-click a statue or open the map and click a statue icon to teleport
 }
 PylonItem_Hydro: {
 	DisplayName: Hydro Statue
+	Tooltip: Only one of each statue may be placed per world; right-click a statue or open the map and click a statue icon to teleport
 }
 PylonItem_Pyro: {
 	DisplayName: Pyro Statue
+	Tooltip: Only one of each statue may be placed per world; right-click a statue or open the map and click a statue icon to teleport
 }
 PylonItem_Cryo: {
 	DisplayName: Cryo Statue
+	Tooltip: Only one of each statue may be placed per world; right-click a statue or open the map and click a statue icon to teleport
 }
 
 AnemoCrystal: {

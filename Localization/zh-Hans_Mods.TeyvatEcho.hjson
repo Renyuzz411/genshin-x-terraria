@@ -25,8 +25,8 @@ UI: {
 Messages: {
 	PaimonFished: "[TeyvatEcho] 你钓上来一个昏迷的白发小家伙……靠近她按右键叫醒她吧。"
 	PaimonWoke: "[TeyvatEcho] 派蒙醒了过来！"
-	PylonNoOther: "没有其他已放置的神像"
 	PylonCooldown: "神像传送冷却中……"
+	PylonTooFar: "需要靠近一座神像才能传送"
 }
 
 Tiles: {

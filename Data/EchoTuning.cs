@@ -55,5 +55,8 @@ namespace TeyvatEcho.Data
 
 		/// <summary>神像右键传送冷却（帧）：10 秒。</summary>
 		public const int PylonTeleportCooldown = 600;
+
+		/// <summary>神像传送可用范围（格）：玩家须在某座已放置神像该距离内才能从地图传送（原版晶塔 60 格）。</summary>
+		public const float PylonTeleportRange = 60f;
 	}
 }
