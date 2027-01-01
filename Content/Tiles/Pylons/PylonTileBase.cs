@@ -27,14 +27,17 @@ namespace TeyvatEcho.Content.Tiles.Pylons
 			Main.tileNoAttach[Type] = true;
 			Main.tileLavaDeath[Type] = false;
 
-			// 3 宽 × 5 高静态多方块；锚点在底部中间格（Origin (1,4)）
+			// 7 宽 × 20 高静态多方块；锚点在底部中间格（Origin (3,19)）
 			TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
-			TileObjectData.newTile.Width = 3;
-			TileObjectData.newTile.Height = 5;
-			TileObjectData.newTile.CoordinateHeights = new[] { 16, 16, 16, 16, 16 };
+			TileObjectData.newTile.Width = 7;
+			TileObjectData.newTile.Height = 20;
+			TileObjectData.newTile.CoordinateHeights = new[] {
+				16, 16, 16, 16, 16, 16, 16, 16, 16, 16,
+				16, 16, 16, 16, 16, 16, 16, 16, 16, 16
+			};
 			TileObjectData.newTile.CoordinateWidth = 16;
 			TileObjectData.newTile.CoordinatePadding = 2;
-			TileObjectData.newTile.Origin = new Point16(1, 4);
+			TileObjectData.newTile.Origin = new Point16(3, 19);
 			TileObjectData.newTile.AnchorBottom = new AnchorData(AnchorType.SolidTile | AnchorType.SolidWithTop | AnchorType.SolidSide, TileObjectData.newTile.Width, 0);
 			TileObjectData.newTile.LavaDeath = false;
 			TileObjectData.addTile(Type);
