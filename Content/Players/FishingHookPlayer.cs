@@ -13,7 +13,7 @@ namespace TeyvatEcho.Content.Players
 	/// <summary>
 	/// M4 钓鱼钩子：每次成功钓鱼计数 +1；世界里没有派蒙时，保底（每 N 次）/幸运（1/N）
 	/// 直接钓出昏迷的派蒙（不进背包、取消原钓获物）。
-	/// M5-A：每次成功钓到东西额外 12% 给 1 个枫丹水下特产（保留原钓获物；钓出派蒙那次不给）。
+	/// M5-A：钓到物品时 12% 概率把本次钓获物替换为枫丹水下特产（走原版 itemDrop，与鱼/宝匣一样收杆后获得；钓出派蒙那次不给）。
 	/// </summary>
 	public class FishingHookPlayer : ModPlayer
 	{
@@ -36,9 +36,9 @@ namespace TeyvatEcho.Content.Players
 				return;
 			}
 
-			// 枫丹水下特产：每次成功钓到东西额外 12% 给 1 个（保留原钓获物）
+			// 枫丹水下特产：12% 概率把本次钓获物替换为 1 个特产（走原版 itemDrop，和鱼/宝匣一样收杆时钓上来）
 			if (itemDrop > 0 && Main.rand.NextFloat() < EchoTuning.DropRateHydroSpecialFishing) {
-				Player.QuickSpawnItem(Player.GetSource_FromThis(), ModContent.ItemType<HydroSpecial>());
+				itemDrop = ModContent.ItemType<HydroSpecial>();
 			}
 		}
 	}

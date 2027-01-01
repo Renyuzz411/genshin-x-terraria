@@ -50,7 +50,7 @@ namespace TeyvatEcho.Data
 		/// <summary>水之结晶掉率（海洋怪 5%）。</summary>
 		public const float DropRateCrystalHydro = 0.05f;
 
-		/// <summary>枫丹水下特产钓鱼掉率（每次成功钓到东西额外 12%）。</summary>
+		/// <summary>枫丹水下特产钓鱼掉率（12% 概率把本次钓获物替换为特产，走原版钓获流程与鱼/宝匣一样收杆获得）。</summary>
 		public const float DropRateHydroSpecialFishing = 0.12f;
 	}
 }
