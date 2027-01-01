@@ -78,6 +78,7 @@ namespace TeyvatEcho.Core
 			HudY = -1f;
 			ResetSkillRuntime();
 			ResetFishingState();
+			PylonTeleportCooldown = 0;
 		}
 
 		public override void ResetEffects()

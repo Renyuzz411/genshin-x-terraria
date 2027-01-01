@@ -5,13 +5,14 @@ using Terraria.Enums;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
+using TeyvatEcho.Core;
 using TeyvatEcho.Data;
 
 namespace TeyvatEcho.Content.Tiles.Pylons
 {
 	/// <summary>
-	/// 七天神像方块基类（3×5 静态多方块，锚点在底部中间格）。
-	/// M5-A 建造链路：只做放置与破坏；右键传送/世界登记为 B 轮。
+	/// 七天神像方块基类（7×20 静态多方块，锚点在底部中间格）。
+	/// M5-B：放置登记 EchoWorld、挖除清登记、右键传送到下一座已放置神像。
 	/// </summary>
 	public abstract class PylonTileBase : ModTile
 	{
@@ -51,6 +52,31 @@ namespace TeyvatEcho.Content.Tiles.Pylons
 		public override void NumDust(int i, int j, bool fail, ref int num)
 		{
 			num = fail ? 1 : 6;
+		}
+
+		public override void PlaceInWorld(int i, int j, Item item)
+		{
+			// i,j = 鼠标放置格（不一定是左上角）→ 用 frame 反推左上角
+			Tile tile = Main.tile[i, j];
+			int localX = tile.TileFrameX / 18;
+			int localY = tile.TileFrameY / 18;
+			EchoWorld.Instance.SetPylon(Element, new Point16(i - localX, j - localY));
+		}
+
+		public override void KillMultiTile(int i, int j, int frameX, int frameY)
+		{
+			// 只清登记；物品掉落由 RegisterItemDrop / GetItemDrops 处理（已实机验证）
+			EchoWorld.Instance.ClearPylon(Element);
+		}
+
+		public override bool RightClick(int i, int j)
+		{
+			Player player = Main.LocalPlayer;
+			if (player.whoAmI != Main.myPlayer) {
+				return false;
+			}
+			PylonSystem.TeleportToNext(player, Element);
+			return true;
 		}
 
 		private static Color PylonMapColor(TravelerElement e)

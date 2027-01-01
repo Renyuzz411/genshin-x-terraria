@@ -52,5 +52,8 @@ namespace TeyvatEcho.Data
 
 		/// <summary>枫丹水下特产钓鱼掉率（12% 概率把本次钓获物替换为特产，走原版钓获流程与鱼/宝匣一样收杆获得）。</summary>
 		public const float DropRateHydroSpecialFishing = 0.12f;
+
+		/// <summary>神像右键传送冷却（帧）：10 秒。</summary>
+		public const int PylonTeleportCooldown = 600;
 	}
 }

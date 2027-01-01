@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using TeyvatEcho.Data;
 
 namespace TeyvatEcho.Core
 {
@@ -15,11 +17,8 @@ namespace TeyvatEcho.Core
 		/// <summary>本轮已击败的机械 Boss Type，三只集齐后清空并发放命座材料。</summary>
 		public HashSet<int> MechBossDown;
 
-		/// <summary>已放置的神像坐标。</summary>
-		public List<Point16> PylonPositions;
-
-		/// <summary>七座神像各自是否已放置，下标对应 TravelerElement 顺序。</summary>
-		public bool[] PylonPlaced;
+		/// <summary>七座神像各自已放置神像的左上角格坐标；X &lt; 0 表示未放置。下标 = TravelerElement。</summary>
+		public Point16[] PylonByElement;
 
 		public static EchoWorld Instance => ModContent.GetInstance<EchoWorld>();
 
@@ -31,8 +30,10 @@ namespace TeyvatEcho.Core
 		private void ResetState()
 		{
 			MechBossDown = new HashSet<int>();
-			PylonPositions = new List<Point16>();
-			PylonPlaced = new bool[7];
+			PylonByElement = new Point16[7];
+			for (int i = 0; i < PylonByElement.Length; i++) {
+				PylonByElement[i] = new Point16(-1, -1);
+			}
 		}
 
 		public override void ClearWorld()
@@ -44,9 +45,8 @@ namespace TeyvatEcho.Core
 		public override void SaveWorldData(TagCompound tag)
 		{
 			tag["mechDown"] = MechBossDown.ToList();
-			tag["pylonX"] = PylonPositions.Select(p => (int)p.X).ToList();
-			tag["pylonY"] = PylonPositions.Select(p => (int)p.Y).ToList();
-			tag["pylonPlaced"] = PylonPlaced.ToList();
+			tag["pylonElemX"] = PylonByElement.Select(p => (int)p.X).ToList();
+			tag["pylonElemY"] = PylonByElement.Select(p => (int)p.Y).ToList();
 		}
 
 		public override void LoadWorldData(TagCompound tag)
@@ -59,31 +59,28 @@ namespace TeyvatEcho.Core
 				}
 			}
 
-			if (tag.TryGet("pylonX", out List<int> xs) && tag.TryGet("pylonY", out List<int> ys)) {
-				int count = xs.Count < ys.Count ? xs.Count : ys.Count;
+			if (tag.TryGet("pylonElemX", out List<int> pex) && tag.TryGet("pylonElemY", out List<int> pey)) {
+				int count = Math.Min(Math.Min(pex.Count, pey.Count), PylonByElement.Length);
 				for (int i = 0; i < count; i++) {
-					PylonPositions.Add(new Point16(xs[i], ys[i]));
-				}
-			}
-
-			if (tag.TryGet("pylonPlaced", out List<bool> placed)) {
-				int count = placed.Count < PylonPlaced.Length ? placed.Count : PylonPlaced.Length;
-				for (int i = 0; i < count; i++) {
-					PylonPlaced[i] = placed[i];
+					PylonByElement[i] = new Point16(pex[i], pey[i]);
 				}
 			}
 		}
 
-		public void AddPylon(Point16 pos)
+		public bool HasPylon(TravelerElement element)
 		{
-			if (!PylonPositions.Contains(pos)) {
-				PylonPositions.Add(pos);
-			}
+			return PylonByElement[(int)element].X >= 0;
 		}
 
-		public void RemovePylon(Point16 pos)
+		/// <summary>登记/覆盖某元素的神像左上角坐标（同元素重复放置以最新为准）。</summary>
+		public void SetPylon(TravelerElement element, Point16 topLeft)
 		{
-			PylonPositions.Remove(pos);
+			PylonByElement[(int)element] = topLeft;
+		}
+
+		public void ClearPylon(TravelerElement element)
+		{
+			PylonByElement[(int)element] = new Point16(-1, -1);
 		}
 
 		/// <summary>记录一次机械 Boss 击杀，返回三只是否已集齐。集齐时由调用方负责清空并发放材料。</summary>

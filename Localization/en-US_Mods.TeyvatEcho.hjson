@@ -25,10 +25,13 @@ UI: {
 Messages: {
 	PaimonFished: "[TeyvatEcho] You fished up a comatose little white-haired girl... Right-click her to wake her up."
 	PaimonWoke: "[TeyvatEcho] Paimon woke up!"
+	PylonNoOther: "No other placed statue to teleport to"
+	PylonCooldown: "Statue teleport is on cooldown"
 }
 
 Tiles: {
 	Pylon: {
 		MapEntry: Statue of The Seven
+		TeleportTo: "Teleported to {0}"
 	}
 }
