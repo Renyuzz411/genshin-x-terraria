@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using TeyvatEcho.Content.Items.Materials;
 using TeyvatEcho.Content.NPCs;
 using TeyvatEcho.Core;
 using TeyvatEcho.Data;
@@ -36,6 +37,11 @@ namespace TeyvatEcho.Content.Players
 			npcSpawn = -1;
 			NPC.NewNPC(Player.GetSource_FromThis(), (int)Player.Center.X - 12, (int)Player.Center.Y - 40, ModContent.NPCType<PaimonDowned>());
 			Main.NewText(Language.GetTextValue("Mods.TeyvatEcho.Messages.PaimonFished"));
+
+			// 枫丹水下特产：每次成功钓到东西额外 12% 给 1 个（保留原钓获物；钓出派蒙那次 itemDrop 已置 0，不受影响）
+			if (itemDrop > 0 && Main.rand.NextFloat() < EchoTuning.DropRateHydroSpecialFishing) {
+				Player.QuickSpawnItem(Player.GetSource_FromThis(), ModContent.ItemType<HydroSpecial>());
+			}
 		}
 	}
 }

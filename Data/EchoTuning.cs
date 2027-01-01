@@ -37,5 +37,20 @@ namespace TeyvatEcho.Data
 
 		/// <summary>钓鱼随机提前触发的分母：1/N 概率提前钓出（暂 50）。</summary>
 		public const int FishingLuckDenominator = 50;
+
+		/// <summary>特产·蒲公英籽掉率（破坏地表草/野草 8%）。</summary>
+		public const float DropRateSpecialDandelion = 0.08f;
+
+		/// <summary>其余地区特产掉率（琉璃袋/鸣草/蕈草/烈焰花/冰雾花 6%）。</summary>
+		public const float DropRateSpecialCommon = 0.06f;
+
+		/// <summary>结晶常规掉率（怪掉落 3%）。</summary>
+		public const float DropRateCrystal = 0.03f;
+
+		/// <summary>水之结晶掉率（海洋怪 5%）。</summary>
+		public const float DropRateCrystalHydro = 0.05f;
+
+		/// <summary>枫丹水下特产钓鱼掉率（每次成功钓到东西额外 12%）。</summary>
+		public const float DropRateHydroSpecialFishing = 0.12f;
 	}
 }

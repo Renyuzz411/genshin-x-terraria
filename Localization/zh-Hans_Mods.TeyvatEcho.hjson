@@ -26,3 +26,9 @@ Messages: {
 	PaimonFished: "[TeyvatEcho] 你钓上来一个昏迷的白发小家伙……靠近她按右键叫醒她吧。"
 	PaimonWoke: "[TeyvatEcho] 派蒙醒了过来！"
 }
+
+Tiles: {
+	Pylon: {
+		MapEntry: 七天神像
+	}
+}
