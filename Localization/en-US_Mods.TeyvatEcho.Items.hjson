@@ -1,23 +1,65 @@
-PylonItem_Anemo: { DisplayName: Anemo Statue }
-PylonItem_Geo: { DisplayName: Geo Statue }
-PylonItem_Electro: { DisplayName: Electro Statue }
-PylonItem_Dendro: { DisplayName: Dendro Statue }
-PylonItem_Hydro: { DisplayName: Hydro Statue }
-PylonItem_Pyro: { DisplayName: Pyro Statue }
-PylonItem_Cryo: { DisplayName: Cryo Statue }
+PylonItem_Anemo: {
+	DisplayName: Anemo Statue
+}
+PylonItem_Geo: {
+	DisplayName: Geo Statue
+}
+PylonItem_Electro: {
+	DisplayName: Electro Statue
+}
+PylonItem_Dendro: {
+	DisplayName: Dendro Statue
+}
+PylonItem_Hydro: {
+	DisplayName: Hydro Statue
+}
+PylonItem_Pyro: {
+	DisplayName: Pyro Statue
+}
+PylonItem_Cryo: {
+	DisplayName: Cryo Statue
+}
 
-AnemoCrystal: { DisplayName: Anemo Crystal }
-GeoCrystal: { DisplayName: Geo Crystal }
-ElectroCrystal: { DisplayName: Electro Crystal }
-DendroCrystal: { DisplayName: Dendro Crystal }
-HydroCrystal: { DisplayName: Hydro Crystal }
-PyroCrystal: { DisplayName: Pyro Crystal }
-CryoCrystal: { DisplayName: Cryo Crystal }
+AnemoCrystal: {
+	DisplayName: Anemo Crystal
+}
+GeoCrystal: {
+	DisplayName: Geo Crystal
+}
+ElectroCrystal: {
+	DisplayName: Electro Crystal
+}
+DendroCrystal: {
+	DisplayName: Dendro Crystal
+}
+HydroCrystal: {
+	DisplayName: Hydro Crystal
+}
+PyroCrystal: {
+	DisplayName: Pyro Crystal
+}
+CryoCrystal: {
+	DisplayName: Cryo Crystal
+}
 
-AnemoSpecial: { DisplayName: Dandelion Seed }
-GeoSpecial: { DisplayName: Glaze Lily }
-ElectroSpecial: { DisplayName: Naku Weed }
-DendroSpecial: { DisplayName: Mushroom Grass }
-HydroSpecial: { DisplayName: Fontaine Underwater Specialty }
-PyroSpecial: { DisplayName: Flaming Flower }
-CryoSpecial: { DisplayName: Mist Flower }
+AnemoSpecial: {
+	DisplayName: Dandelion Seed
+}
+GeoSpecial: {
+	DisplayName: Glaze Lily
+}
+ElectroSpecial: {
+	DisplayName: Naku Weed
+}
+DendroSpecial: {
+	DisplayName: Mushroom Grass
+}
+HydroSpecial: {
+	DisplayName: Fontaine Underwater Specialty
+}
+PyroSpecial: {
+	DisplayName: Flaming Flower
+}
+CryoSpecial: {
+	DisplayName: Mist Flower
+}

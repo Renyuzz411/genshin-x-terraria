@@ -1,23 +1,65 @@
-PylonItem_Anemo: { DisplayName: 风神像 }
-PylonItem_Geo: { DisplayName: 岩神像 }
-PylonItem_Electro: { DisplayName: 雷神像 }
-PylonItem_Dendro: { DisplayName: 草神像 }
-PylonItem_Hydro: { DisplayName: 水神像 }
-PylonItem_Pyro: { DisplayName: 火神像 }
-PylonItem_Cryo: { DisplayName: 冰神像 }
+PylonItem_Anemo: {
+	DisplayName: 风神像
+}
+PylonItem_Geo: {
+	DisplayName: 岩神像
+}
+PylonItem_Electro: {
+	DisplayName: 雷神像
+}
+PylonItem_Dendro: {
+	DisplayName: 草神像
+}
+PylonItem_Hydro: {
+	DisplayName: 水神像
+}
+PylonItem_Pyro: {
+	DisplayName: 火神像
+}
+PylonItem_Cryo: {
+	DisplayName: 冰神像
+}
 
-AnemoCrystal: { DisplayName: 风之结晶 }
-GeoCrystal: { DisplayName: 岩之结晶 }
-ElectroCrystal: { DisplayName: 雷之结晶 }
-DendroCrystal: { DisplayName: 草之结晶 }
-HydroCrystal: { DisplayName: 水之结晶 }
-PyroCrystal: { DisplayName: 火之结晶 }
-CryoCrystal: { DisplayName: 冰之结晶 }
+AnemoCrystal: {
+	DisplayName: 风之结晶
+}
+GeoCrystal: {
+	DisplayName: 岩之结晶
+}
+ElectroCrystal: {
+	DisplayName: 雷之结晶
+}
+DendroCrystal: {
+	DisplayName: 草之结晶
+}
+HydroCrystal: {
+	DisplayName: 水之结晶
+}
+PyroCrystal: {
+	DisplayName: 火之结晶
+}
+CryoCrystal: {
+	DisplayName: 冰之结晶
+}
 
-AnemoSpecial: { DisplayName: 蒲公英籽 }
-GeoSpecial: { DisplayName: 琉璃袋 }
-ElectroSpecial: { DisplayName: 鸣草 }
-DendroSpecial: { DisplayName: 蕈草 }
-HydroSpecial: { DisplayName: 枫丹水下特产 }
-PyroSpecial: { DisplayName: 烈焰花 }
-CryoSpecial: { DisplayName: 冰雾花 }
+AnemoSpecial: {
+	DisplayName: 蒲公英籽
+}
+GeoSpecial: {
+	DisplayName: 琉璃袋
+}
+ElectroSpecial: {
+	DisplayName: 鸣草
+}
+DendroSpecial: {
+	DisplayName: 蕈草
+}
+HydroSpecial: {
+	DisplayName: 枫丹水下特产
+}
+PyroSpecial: {
+	DisplayName: 烈焰花
+}
+CryoSpecial: {
+	DisplayName: 冰雾花
+}
