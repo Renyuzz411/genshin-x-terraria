@@ -16,7 +16,10 @@ namespace TeyvatEcho.Core.API
 		int CooldownTicks { get; }
 
 		/// <summary>消耗的神之眼能量，0~100。</summary>
-		int EnergyCost { get; }
+		float EnergyCost { get; }
+
+		/// <summary>本次施放实际消耗（默认 = EnergyCost；命座可改写，如旅行者 C5 风龙卷 6→4.5）。</summary>
+		float EnergyCostFor(Player player, EchoPlayer ep);
 
 		bool CanCast(Player player, EchoPlayer ep);
 

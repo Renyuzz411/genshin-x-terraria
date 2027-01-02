@@ -22,6 +22,7 @@ namespace TeyvatEcho.Core
 				PylonTeleportCooldown--;
 			}
 			UpdatePylonHeal();
+			TickTravelerTimers();
 		}
 
 		/// <summary>20 格内有已放置神像时每秒回 40 HP（浮点累加器）；满血/失效/出界时累加器清零。</summary>
@@ -76,6 +77,7 @@ namespace TeyvatEcho.Core
 			TravelerElement el = found.Value;
 			ResonatedElements.Add(el);
 			CurrentElement = el;
+			OnTravelerResonated(el);
 			string elName = Language.GetTextValue("Mods.TeyvatEcho.Elements." + el);
 			bool awakened = el == TravelerElement.Anemo || el == TravelerElement.Geo;
 			string key = awakened ? "ResonateOk" : "ResonateDormant";

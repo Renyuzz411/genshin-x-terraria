@@ -26,18 +26,18 @@ namespace TeyvatEcho.Core
 		public int SkillECooldownMax;
 		public int SkillQCooldownMax;
 
-		/// <summary>
-		/// 技能实例提供者：槽位 → 实例，null 表示该槽位无技能。
-		/// 由 Content 层在 Mod.Load 赋值、Unload 置 null；Core 不反向引用 Content（M2 最小妥协）。
-		/// </summary>
-		public static Func<SkillSlot, ISkill> SkillProvider;
+		/// <summary>技能实例提供者：Player + 槽位 → 实例（按形态/元素路由），null 表示该槽位无技能。</summary>
+		public static Func<Player, SkillSlot, ISkill> SkillProvider;
+
+		/// <summary>按了技能键但该槽位无技能（null）时的回调（Content 层给提示用；可空）。</summary>
+		public static Action<Player, SkillSlot> SkillBlockedHandler;
 
 		/// <summary>增加能量；Energy 的钳制统一在此一处（0~EchoTuning.EnergyMax）。</summary>
 		public void AddEnergy(float delta) => Energy = MathHelper.Clamp(Energy + delta, 0f, EchoTuning.EnergyMax);
 
-		private static ISkill GetSkillInstance(SkillSlot slot)
+		private static ISkill GetSkillInstance(Player player, SkillSlot slot)
 		{
-			return SkillProvider?.Invoke(slot);
+			return SkillProvider?.Invoke(player, slot);
 		}
 
 		/// <summary>清空技能运行时状态（Initialize 调用；不存盘）。</summary>
@@ -61,20 +61,26 @@ namespace TeyvatEcho.Core
 			if (!FormActive) {
 				return false;
 			}
-			ISkill skill = GetSkillInstance(slot);
+			// M8-A：引导中（长按 E 等）防重入
+			if ((slot == SkillSlot.E && ActiveSkillE != null) || (slot == SkillSlot.Q && ActiveSkillQ != null)) {
+				return false;
+			}
+			ISkill skill = GetSkillInstance(Player, slot);
 			if (skill == null) {
+				SkillBlockedHandler?.Invoke(Player, slot);
 				return false;
 			}
 			if ((slot == SkillSlot.E && SkillECooldown > 0) || (slot == SkillSlot.Q && SkillQCooldown > 0)) {
 				return false;
 			}
-			if (Energy < skill.EnergyCost) {
+			float cost = skill.EnergyCostFor(Player, this);
+			if (Energy < cost) {
 				return false;
 			}
 			if (!skill.CanCast(Player, this)) {
 				return false;
 			}
-			AddEnergy(-skill.EnergyCost);
+			AddEnergy(-cost);
 			if (slot == SkillSlot.E) {
 				SkillECooldown = skill.CooldownTicks;
 				SkillECooldownMax = skill.CooldownTicks;

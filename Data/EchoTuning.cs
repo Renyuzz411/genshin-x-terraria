@@ -70,5 +70,47 @@ namespace TeyvatEcho.Data
 
 		/// <summary>旅行者形态激活时的采集掉率倍率（×2）。</summary>
 		public const float TravelerDropMultiplier = 2f;
+
+		// ---- M8 旅行者 · 风 ----
+		/// <summary>风涡 E：短按/终结半径 5 格（80px）、基础 75 魔法、短按冷却 8s（480 帧）。</summary>
+		public const float TravelerVortexDamage = 75f;
+		public const float TravelerVortexRadius = 80f;
+		public const int TravelerVortexCooldown = 480;
+
+		/// <summary>风涡 E 长按：判定阈值 0.25s（15 帧）、冷却 10s（600 帧）、最长 3s（180 帧）、每 0.5s（30 帧）一跳、半径 3 格（48px）、单跳 = 短按 30%、移速 ×0.25。</summary>
+		public const int TravelerVortexHoldThreshold = 15;
+		public const int TravelerVortexHoldCooldown = 600;
+		public const int TravelerVortexHoldMaxTicks = 180;
+		public const int TravelerVortexHoldInterval = 30;
+		public const float TravelerVortexHoldRadius = 48f;
+		public const float TravelerVortexHoldDamageRatio = 0.3f;
+		public const float TravelerVortexSlowMultiplier = 0.25f;
+
+		/// <summary>C1：一次半径 5 的爆发命中 ≥3 敌 → 本次冷却 -2s（120 帧）。</summary>
+		public const int TravelerVortexC1CooldownCut = 120;
+
+		/// <summary>风龙卷 Q：判定宽 3 格（48px）× 高 15 格（240px）、持续 5s（300 帧）、每 0.5s（30 帧）一跳、每跳 50 魔法、移动速度 2px/帧、阻挡检测起自判定底边上方 7 格（112px）、冷却 30s（1800 帧）。</summary>
+		public const int TravelerTornadoWidth = 48;
+		public const int TravelerTornadoHeight = 240;
+		public const int TravelerTornadoBlockHeight = 112;
+		public const float TravelerTornadoTickDamage = 50f;
+		public const int TravelerTornadoTickInterval = 30;
+		public const int TravelerTornadoDuration = 300;
+		public const int TravelerTornadoCooldown = 1800;
+		public const float TravelerTornadoSpeed = 2f;
+
+		/// <summary>旅行者 Q 能量消耗：6 格（C5 后 4.5 格）。</summary>
+		public const float TravelerQEnergyCost = 6f;
+		public const float TravelerQEnergyCostC5 = 4.5f;
+
+		/// <summary>被动·元素共鸣：共鸣后 3s（180 帧）内同元素技能伤害 +20%。</summary>
+		public const int TravelerResonanceWindowTicks = 180;
+		public const float TravelerResonanceBonus = 0.2f;
+
+		/// <summary>C3：E 伤害 +20%。</summary>
+		public const float TravelerC3EDamageBonus = 0.2f;
+
+		/// <summary>C6：共鸣/切换重置 E 冷却的内置冷却 15s（900 帧）。</summary>
+		public const int TravelerC6InnerCooldown = 900;
 	}
 }

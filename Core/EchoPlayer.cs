@@ -80,6 +80,8 @@ namespace TeyvatEcho.Core
 			ResetFishingState();
 			PylonTeleportCooldown = 0;
 			PylonHealAccumulator = 0f;
+			TravelerResonanceWindow = 0;
+			TravelerC6Cooldown = 0;
 		}
 
 		public override void ResetEffects()

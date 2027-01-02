@@ -16,7 +16,9 @@ namespace TeyvatEcho.Content.Skills
 
 		public int CooldownTicks => 480;
 
-		public int EnergyCost => 0;
+		public float EnergyCost => 0f;
+
+		public float EnergyCostFor(Player player, EchoPlayer ep) => EnergyCost;
 
 		public bool CanCast(Player player, EchoPlayer ep)
 		{
