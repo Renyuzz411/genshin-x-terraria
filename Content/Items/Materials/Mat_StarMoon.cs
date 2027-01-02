@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 
 namespace TeyvatEcho.Content.Items.Materials
 {
-	/// <summary>月之命星：C6 命座材料，击败拜月教徒掉落（maxStack=1）。</summary>
+	/// <summary>月之命星：C6 命座材料，击败月亮领主掉落（maxStack=1）。</summary>
 	public class Mat_StarMoon : ModItem
 	{
 		public override void SetDefaults()

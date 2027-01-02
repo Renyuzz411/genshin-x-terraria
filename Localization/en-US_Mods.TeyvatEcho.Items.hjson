@@ -102,5 +102,5 @@ Mat_StarCore: {
 }
 Mat_StarMoon: {
 	DisplayName: Lunar Star
-	Tooltip: "Used at Paimon to raise a Constellation to C6 (drops from the Lunatic Cultist)"
+	Tooltip: "Used at Paimon to raise a Constellation to C6 (drops from the Moon Lord)"
 }

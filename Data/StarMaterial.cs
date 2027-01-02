@@ -8,7 +8,7 @@ namespace TeyvatEcho.Data
 		Gear = 2,     // C3 齿轮的命星（机械三王集齐）
 		Flower = 3,   // C4 花的命星（世纪之花）
 		Core = 4,     // C5 岩心的命星（石巨人）
-		Moon = 5,     // C6 月之命星（拜月教徒）
+		Moon = 5,     // C6 月之命星（月亮领主）
 	}
 
 	/// <summary>命星材料规则常量。</summary>

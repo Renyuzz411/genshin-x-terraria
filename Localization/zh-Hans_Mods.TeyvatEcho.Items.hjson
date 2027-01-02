@@ -102,5 +102,5 @@ Mat_StarCore: {
 }
 Mat_StarMoon: {
 	DisplayName: 月之命星
-	Tooltip: 在派蒙处可将命座提升至 C6（击败拜月教徒掉落）
+	Tooltip: 在派蒙处可将命座提升至 C6（击败月亮领主掉落）
 }

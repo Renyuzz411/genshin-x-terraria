@@ -63,7 +63,7 @@ namespace TeyvatEcho.Content.NPCs
 			else if (npc.type == NPCID.WallofFlesh) { drop = ModContent.ItemType<Mat_StarTempered>(); }   // C2 血肉之墙
 			else if (npc.type == NPCID.Plantera) { drop = ModContent.ItemType<Mat_StarFlower>(); }       // C4 世纪之花
 			else if (npc.type == NPCID.Golem) { drop = ModContent.ItemType<Mat_StarCore>(); }            // C5 石巨人
-			else if (npc.type == NPCID.CultistBoss) { drop = ModContent.ItemType<Mat_StarMoon>(); }      // C6 拜月教徒
+			else if (npc.type == NPCID.MoonLordCore) { drop = ModContent.ItemType<Mat_StarMoon>(); }      // C6 月亮领主
 
 			if (drop >= 0) {
 				Item.NewItem(npc.GetSource_Loot(), (int)npc.position.X, (int)npc.position.Y, npc.width, npc.height, drop);
