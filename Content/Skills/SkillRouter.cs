@@ -12,6 +12,8 @@ namespace TeyvatEcho.Content.Skills
 	{
 		private static readonly AnemoVortexSkill AnemoVortex = new AnemoVortexSkill();
 		private static readonly AnemoTornadoSkill AnemoTornado = new AnemoTornadoSkill();
+		private static readonly GeoPillarSkill GeoPillar = new GeoPillarSkill();
+		private static readonly GeoWaveSkill GeoWave = new GeoWaveSkill();
 		private static readonly TestFireballSkill TestE = new TestFireballSkill();
 		private static readonly TestBurstSkill TestQ = new TestBurstSkill();
 
@@ -27,7 +29,15 @@ namespace TeyvatEcho.Content.Skills
 						return AnemoTornado;
 					}
 				}
-				return null; // 无元素 / 未觉醒 / 岩（M8-B 接入）
+				if (ep.CurrentElement == TravelerElement.Geo) {
+					if (slot == SkillSlot.E) {
+						return GeoPillar;
+					}
+					if (slot == SkillSlot.Q) {
+						return GeoWave;
+					}
+				}
+				return null; // 无元素 / 未觉醒（雷草水冰）
 			}
 			if (slot == SkillSlot.E) {
 				return TestE;
@@ -49,11 +59,8 @@ namespace TeyvatEcho.Content.Skills
 			if (ep.CurrentElement == null) {
 				msg = Language.GetTextValue("Mods.TeyvatEcho.Messages.TravelerNoElement");
 			}
-			else if (ep.CurrentElement == TravelerElement.Anemo) {
+			else if (ep.CurrentElement == TravelerElement.Anemo || ep.CurrentElement == TravelerElement.Geo) {
 				return;
-			}
-			else if (ep.CurrentElement == TravelerElement.Geo) {
-				msg = Language.GetTextValue("Mods.TeyvatEcho.Messages.TravelerGeoLocked"); // M8-A 临时，M8-B 删除
 			}
 			else {
 				string elName = Language.GetTextValue("Mods.TeyvatEcho.Elements." + ep.CurrentElement.Value);

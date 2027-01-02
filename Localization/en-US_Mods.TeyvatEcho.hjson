@@ -34,7 +34,6 @@ Messages: {
 	ResonateDormant: "Resonated: {0} element (skill not yet awakened)"
 	TravelerNoElement: "You haven't resonated with any Statue yet, so elemental skills are unavailable."
 	TravelerDormant: "The {0} element you resonated with is not awakened yet."
-	TravelerGeoLocked: Geo skills are not available yet.
 }
 
 Elements: {

@@ -34,7 +34,6 @@ Messages: {
 	ResonateDormant: "已共鸣：{0}元素（技能尚未觉醒）"
 	TravelerNoElement: 尚未与神像共鸣，无法使用元素技能
 	TravelerDormant: "已共鸣的{0}元素力量尚未觉醒"
-	TravelerGeoLocked: 岩元素技能尚未开放
 }
 
 Elements: {

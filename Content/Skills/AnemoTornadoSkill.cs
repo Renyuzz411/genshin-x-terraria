@@ -29,6 +29,7 @@ namespace TeyvatEcho.Content.Skills
 			Projectile.NewProjectile(player.GetSource_FromThis(), center,
 				new Vector2(dir * EchoTuning.TravelerTornadoSpeed, 0f),
 				ModContent.ProjectileType<Proj_AnemoTornado>(), 0, 0f, player.whoAmI, dir, 0f);
+			ep.GrantTravelerShield();
 		}
 
 		public void OnTick(Player player, EchoPlayer ep, ref int timer)

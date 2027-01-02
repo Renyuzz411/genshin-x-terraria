@@ -112,5 +112,28 @@ namespace TeyvatEcho.Data
 
 		/// <summary>C6：共鸣/切换重置 E 冷却的内置冷却 15s（900 帧）。</summary>
 		public const int TravelerC6InnerCooldown = 900;
+
+		// ---- M8-B 旅行者 · 岩（R2：E 7x5 岩柱 / Q 两侧岩柱海浪）----
+		/// <summary>岩柱 E：生成瞬间 65 魔法（整根 7x5 柱外扩 1 格判定）、冷却 12s（720 帧）、持续 5s（300 帧）/C2 8s（480 帧）、同时 1 座/C2 2 座、向下找地面最多 15 格。</summary>
+		public const float GeoPillarDamage = 65f;
+		public const int GeoPillarCooldown = 720;
+		public const int GeoPillarDuration = 300;
+		public const int GeoPillarDurationC2 = 480;
+		public const int GeoPillarMaxCount = 1;
+		public const int GeoPillarMaxCountC2 = 2;
+		public const int GeoPillarSearchDown = 15;
+
+		/// <summary>岩柱海浪 Q：左右各一套，距离 3/5/7/9/15 格依次冒出 2x5 浪柱；小浪 50 魔法、最远 150 魔法；每级间隔 15 帧（0.25s）；浪柱存在 36 帧（0.6s）；技能总时长 105 帧；冷却 30s（1800 帧）。</summary>
+		public static readonly float[] GeoWaveDistances = { 3f, 5f, 7f, 9f, 15f };
+		public const float GeoWaveDamageLow = 50f;
+		public const float GeoWaveDamageFinal = 150f;
+		public const int GeoWaveCooldown = 1800;
+		public const int GeoWaveStepTicks = 15;
+		public const int GeoWavePillarLifetime = 36;
+		public const int GeoWaveSkillDuration = 105;
+
+		/// <summary>C4 护盾：吸收最大生命 20%，持续 6s（360 帧）。</summary>
+		public const float TravelerShieldRatio = 0.2f;
+		public const int TravelerShieldDuration = 360;
 	}
 }

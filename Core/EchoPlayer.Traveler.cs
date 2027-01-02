@@ -10,6 +10,10 @@ namespace TeyvatEcho.Core
 		public int TravelerResonanceWindow;
 		public int TravelerC6Cooldown;
 
+		/// <summary>C4 护盾：剩余吸收量（0 = 无护盾）与剩余帧数。</summary>
+		public int TravelerShield;
+		public int TravelerShieldTimer;
+
 		/// <summary>风涡长按进行中（每帧 ResetEffects 清零、长按 OnTick 置 true；PostUpdateRunSpeeds 用它套移速减速）。</summary>
 		public bool TravelerVortexHolding;
 
@@ -22,6 +26,48 @@ namespace TeyvatEcho.Core
 			float mult = EchoTuning.TravelerVortexSlowMultiplier;
 			Player.maxRunSpeed *= mult;
 			Player.accRunSpeed *= mult;
+		}
+
+		/// <summary>Initialize 调用：清空所有旅行者运行时状态字段。</summary>
+		public void ResetTravelerState()
+		{
+			TravelerResonanceWindow = 0;
+			TravelerC6Cooldown = 0;
+			TravelerVortexHolding = false;
+			TravelerShield = 0;
+			TravelerShieldTimer = 0;
+		}
+
+		/// <summary>C4：Q 后获得护盾（吸收最大生命 20%，6s）；命座不足 4 直接返回。新护盾覆盖旧护盾。</summary>
+		public void GrantTravelerShield()
+		{
+			if (TravelerConstellation() < 4) {
+				return;
+			}
+			TravelerShield = (int)(Player.statLifeMax2 * EchoTuning.TravelerShieldRatio);
+			TravelerShieldTimer = EchoTuning.TravelerShieldDuration;
+		}
+
+		/// <summary>C4 护盾吸收：ModifyHurtInfo 里改最终伤害；吸满用 Cancelled 取消本次受伤。</summary>
+		public override void ModifyHurt(ref Player.HurtModifiers modifiers)
+		{
+			if (TravelerShield <= 0) {
+				return;
+			}
+			modifiers.ModifyHurtInfo += (ref Player.HurtInfo info) => {
+				if (TravelerShield <= 0) {
+					return;
+				}
+				int absorb = System.Math.Min(TravelerShield, info.Damage);
+				TravelerShield -= absorb;
+				int remain = info.Damage - absorb;
+				if (remain <= 0) {
+					info.Cancelled = true;
+				}
+				else {
+					info.Damage = remain;
+				}
+			};
 		}
 
 		/// <summary>旅行者命座等级 0~6（空/荧共用 "traveler" 键）。</summary>
@@ -37,6 +83,12 @@ namespace TeyvatEcho.Core
 			}
 			if (TravelerC6Cooldown > 0) {
 				TravelerC6Cooldown--;
+			}
+			if (TravelerShieldTimer > 0) {
+				TravelerShieldTimer--;
+				if (TravelerShieldTimer == 0) {
+					TravelerShield = 0;
+				}
 			}
 		}
 
