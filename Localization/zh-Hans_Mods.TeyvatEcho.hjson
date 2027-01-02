@@ -20,6 +20,8 @@ UI: {
 		BurstLabel: 大招充能
 		Ready: 就绪
 		BurstReady: 大招就绪 [Z]
+		EChargeLabel: "E 储存 {0}/{1}"
+		QCooldown: "大招冷却 {0}s"
 	}
 }
 

@@ -47,6 +47,11 @@ namespace TeyvatEcho.Core.UI
 				return;
 			}
 
+			// 技能条上方提示：E 储存段数（仅旅行者·地元素·命座≥2）/ 大招冷却剩余秒数
+			bool showECharge = FormRegistry.IsTraveler(ep.ActiveFormKey) && ep.CurrentElement == TravelerElement.Geo && ep.TravelerConstellation() >= 2;
+			bool showQCooldown = ep.SkillQCooldown > 0;
+			float topPad = (showECharge || showQCooldown) ? 44f : 26f;
+
 			// 位置与鼠标：UI 层坐标统一除以 Main.UIScale（与 InterfaceScaleType.UI 口径一致）
 			float totalW = EBarWidth + Gap + QBarWidth;
 			float screenW = Main.screenWidth / Main.UIScale;
@@ -62,7 +67,7 @@ namespace TeyvatEcho.Core.UI
 			y = MathHelper.Clamp(y, Math.Min(EchoTuning.HudDragMinY, yMax), yMax);
 
 			// 悬停判定：统一包围盒（两条、条间缝、上方标签都包进去）
-			Rectangle hitBox = new Rectangle((int)(x - 4f), (int)(y - 26f), (int)totalW + 8, BarHeight + 30);
+			Rectangle hitBox = new Rectangle((int)(x - 4f), (int)(y - topPad), (int)totalW + 8, (int)(BarHeight + topPad + 4f));
 			bool hover = hitBox.Contains((int)mouse.X, (int)mouse.Y);
 
 			// 右键拖拽（左键不参与）：mouseRight && mouseRightRelease = 右键刚按下（官方惯用法，查后已核实）
@@ -87,7 +92,19 @@ namespace TeyvatEcho.Core.UI
 
 			// 悬停或拖拽中：HUD 外围 1px 半透明白色描边（画在面板之前）
 			if (hover || dragging) {
-				DrawHoverOutline(spriteBatch, x, y, totalW);
+				DrawHoverOutline(spriteBatch, x, y, totalW, topPad);
+			}
+
+			// 上方提示文字（画在面板之前）：E 储存段数 / 大招冷却
+			if (showECharge) {
+				string chargeText = Language.GetTextValue("Mods.TeyvatEcho.UI.Hud.EChargeLabel", ep.GeoPillarCharges, EchoTuning.GeoPillarChargeMax);
+				Color chargeColor = (ep.GeoPillarCharges > 0 ? Color.White : new Color(190, 190, 190)) * 0.9f;
+				Utils.DrawBorderString(spriteBatch, chargeText, new Vector2((int)x, y - 22f), chargeColor, 0.7f, 0f, 1f);
+			}
+			if (showQCooldown) {
+				int qSec = (int)Math.Ceiling(ep.SkillQCooldown / 60f);
+				string cdText = Language.GetTextValue("Mods.TeyvatEcho.UI.Hud.QCooldown", qSec);
+				Utils.DrawBorderString(spriteBatch, cdText, new Vector2((int)(x + EBarWidth + Gap), y - 22f), new Color(255, 190, 120) * 0.95f, 0.7f, 0f, 1f);
 			}
 
 			// 左：E 冷却条（冷却中按 剩余/总冷却 从满往左缩；就绪满条绿 + 「就绪」）
@@ -100,8 +117,8 @@ namespace TeyvatEcho.Core.UI
 				DrawPanel(spriteBatch, (int)x, y, EBarWidth, BarHeight, "Mods.TeyvatEcho.UI.Hud.SkillELabel", ratio, EFillColor, $"{(int)Math.Ceiling(remaining / 60f)}s");
 			}
 
-			// 右：大招充能条（未满显示 x.x / 10；满 10 金色脉动 + 「大招就绪 [Z]」）
-			if (ep.Energy >= EchoTuning.EnergyMax - 0.001f) {
+			// 右：大招充能条（未满显示 x.x / 10；满 10 且不在冷却 → 金色脉动 + 「大招就绪 [Z]」；冷却中只显示能量，冷却秒数在条上方）
+			if (ep.Energy >= EchoTuning.EnergyMax - 0.001f && ep.SkillQCooldown <= 0) {
 				float pulse = 0.85f + 0.15f * MathF.Sin(Main.GlobalTimeWrappedHourly * 6f);
 				DrawPanel(spriteBatch, (int)(x + EBarWidth + Gap), y, QBarWidth, BarHeight, "Mods.TeyvatEcho.UI.Hud.BurstLabel", 1f, QFillColor * pulse, Language.GetTextValue("Mods.TeyvatEcho.UI.Hud.BurstReady"));
 			}
@@ -112,14 +129,14 @@ namespace TeyvatEcho.Core.UI
 		}
 
 		/// <summary>HUD 外围 1px 半透明白色描边（上/下/左/右四条 MagicPixel 细矩形），仅悬停/拖拽时画。</summary>
-		private static void DrawHoverOutline(SpriteBatch spriteBatch, float x, float y, float totalW)
+		private static void DrawHoverOutline(SpriteBatch spriteBatch, float x, float y, float totalW, float topPad)
 		{
 			Texture2D pixel = TextureAssets.MagicPixel.Value;
 			Color border = Color.White * 0.45f;
 			int ix = (int)(x - 5f);
-			int iy = (int)(y - 27f);
+			int iy = (int)(y - topPad - 1f);
 			int w = (int)totalW + 10;
-			int h = BarHeight + 32;
+			int h = (int)(BarHeight + topPad + 6f);
 			spriteBatch.Draw(pixel, new Rectangle(ix, iy, w, 1), border);
 			spriteBatch.Draw(pixel, new Rectangle(ix, iy + h - 1, w, 1), border);
 			spriteBatch.Draw(pixel, new Rectangle(ix, iy, 1, h), border);

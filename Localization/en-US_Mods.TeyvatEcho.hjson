@@ -20,6 +20,8 @@ UI: {
 		BurstLabel: Burst Charge
 		Ready: Ready
 		BurstReady: Burst Ready [Z]
+		EChargeLabel: "E Charges {0}/{1}"
+		QCooldown: "Burst cooldown {0}s"
 	}
 }
 
