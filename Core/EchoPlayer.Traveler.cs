@@ -14,6 +14,9 @@ namespace TeyvatEcho.Core
 		public int TravelerShield;
 		public int TravelerShieldTimer;
 
+		/// <summary>C2 岩柱 E 两段充能：当前可用段数（0..GeoPillarChargeMax；C0/C1 不使用，靠普通冷却）。</summary>
+		public int GeoPillarCharges;
+
 		/// <summary>风涡长按进行中（每帧 ResetEffects 清零、长按 OnTick 置 true；PostUpdateRunSpeeds 用它套移速减速）。</summary>
 		public bool TravelerVortexHolding;
 
@@ -36,6 +39,7 @@ namespace TeyvatEcho.Core
 			TravelerVortexHolding = false;
 			TravelerShield = 0;
 			TravelerShieldTimer = 0;
+			GeoPillarCharges = EchoTuning.GeoPillarChargeMax;
 		}
 
 		/// <summary>C4：Q 后获得护盾（吸收最大生命 20%，6s）；命座不足 4 直接返回。新护盾覆盖旧护盾。</summary>
@@ -88,6 +92,20 @@ namespace TeyvatEcho.Core
 				TravelerShieldTimer--;
 				if (TravelerShieldTimer == 0) {
 					TravelerShield = 0;
+				}
+			}
+			// C2 岩柱 E 两段充能回复：只在地元素旅行者下跑（SkillECooldown 当「下一段充能」倒计时用，避免和风元素 E 混用）
+			if (CurrentElement == TravelerElement.Geo && TravelerConstellation() >= 2) {
+				int cap = EchoTuning.GeoPillarChargeMax;
+				if (GeoPillarCharges > cap) {
+					GeoPillarCharges = cap;
+				}
+				if (GeoPillarCharges < cap && SkillECooldown <= 0) {
+					GeoPillarCharges++;
+					if (GeoPillarCharges < cap) {
+						SkillECooldown = EchoTuning.GeoPillarCooldown;
+						SkillECooldownMax = EchoTuning.GeoPillarCooldown;
+					}
 				}
 			}
 		}

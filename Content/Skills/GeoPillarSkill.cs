@@ -8,8 +8,8 @@ using TeyvatEcho.Data;
 
 namespace TeyvatEcho.Content.Skills
 {
-	/// <summary>M8-B 旅行者·岩 E「岩柱」：鼠标所指处（鼠标格 = 7 宽柱中心列）立起 7×5 可站可挡的岩柱（5s；C2 同时 2 座 8s）；生成瞬间整根柱外扩 1 格 65 魔法；CD 12s。</summary>
-	public class GeoPillarSkill : ISkill
+	/// <summary>M8-B 旅行者·岩 E「岩柱」：鼠标所指处（鼠标格 = 7 宽柱中心列）立起 7×5 可站可挡的岩柱（5s；C2 同时 2 座 8s）；生成瞬间整根柱外扩 1 格 65 魔法；CD 12s。C2 时改为「两段充能」：可连放两座，每 12s 回 1 段。</summary>
+	public class GeoPillarSkill : ISkill, ICoolingCastable
 	{
 		public SkillSlot Slot => SkillSlot.E;
 		public int CooldownTicks => EchoTuning.GeoPillarCooldown;
@@ -18,7 +18,14 @@ namespace TeyvatEcho.Content.Skills
 
 		public bool CanCast(Player player, EchoPlayer ep)
 		{
-			return ep.SkillECooldown <= 0 && GeoPillarSystem.TryFindPlacement(player, out _, out _);
+			bool ready = ep.SkillECooldown <= 0 || CanCastWhileCooling(player, ep);
+			return ready && GeoPillarSystem.TryFindPlacement(player, out _, out _);
+		}
+
+		/// <summary>C2 两段充能：E 冷却条显示「下一段充能倒计时」时，只要还有充能段数就允许再放一次。</summary>
+		public bool CanCastWhileCooling(Player player, EchoPlayer ep)
+		{
+			return ep.TravelerConstellation() >= 2 && ep.GeoPillarCharges > 0;
 		}
 
 		public void Cast(Player player, EchoPlayer ep)
@@ -30,6 +37,9 @@ namespace TeyvatEcho.Content.Skills
 			int duration = c2 ? EchoTuning.GeoPillarDurationC2 : EchoTuning.GeoPillarDuration;
 			int maxCount = c2 ? EchoTuning.GeoPillarMaxCountC2 : EchoTuning.GeoPillarMaxCount;
 			GeoPillarSystem.TryPlace(left, top, duration, maxCount);
+			if (c2) {
+				ep.GeoPillarCharges = System.Math.Max(0, ep.GeoPillarCharges - 1);
+			}
 
 			int damage = (int)player.GetDamage(DamageClass.Magic).ApplyTo(
 				EchoTuning.GeoPillarDamage * ep.TravelerSkillDamageMult(true, TravelerElement.Geo));

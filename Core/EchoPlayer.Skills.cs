@@ -71,7 +71,11 @@ namespace TeyvatEcho.Core
 				return false;
 			}
 			if ((slot == SkillSlot.E && SkillECooldown > 0) || (slot == SkillSlot.Q && SkillQCooldown > 0)) {
-				return false;
+				// C2 岩柱 E 等充能型技能：冷却条显示的是「下一段充能倒计时」，只要还有充能就能再放一次
+				bool coolingOk = slot == SkillSlot.E && skill is ICoolingCastable coolable && coolable.CanCastWhileCooling(Player, this);
+				if (!coolingOk) {
+					return false;
+				}
 			}
 			float cost = skill.EnergyCostFor(Player, this);
 			if (Energy < cost) {
@@ -82,8 +86,11 @@ namespace TeyvatEcho.Core
 			}
 			AddEnergy(-cost);
 			if (slot == SkillSlot.E) {
-				SkillECooldown = skill.CooldownTicks;
-				SkillECooldownMax = skill.CooldownTicks;
+				// 充能型技能在充能倒计时进行中再放一次时不重置倒计时（保留已走的充能进度）
+				if (!(skill is ICoolingCastable) || SkillECooldown <= 0) {
+					SkillECooldown = skill.CooldownTicks;
+					SkillECooldownMax = skill.CooldownTicks;
+				}
 				ActiveSkillE = skill;
 				SkillETimer = 0;
 			}

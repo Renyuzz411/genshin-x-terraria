@@ -123,6 +123,9 @@ namespace TeyvatEcho.Data
 		public const int GeoPillarMaxCountC2 = 2;
 		public const int GeoPillarSearchDown = 15;
 
+		/// <summary>C2（2027-01-02 18:50 定稿）：E 岩柱改为「两段充能」——最多存 2 段、可连放两座（各 8s），每 12s 恢复 1 段；SkillECooldown 显示下一段充能倒计时。</summary>
+		public const int GeoPillarChargeMax = 2;
+
 		/// <summary>岩柱海浪 Q：左右各一套，距离 3/5/7/9/15 格依次冒出 2x5 浪柱；小浪 50 魔法、最远 150 魔法；每级间隔 15 帧（0.25s）；浪柱存在 36 帧（0.6s）；技能总时长 105 帧；冷却 30s（1800 帧）。</summary>
 		public static readonly float[] GeoWaveDistances = { 3f, 5f, 7f, 9f, 15f };
 		public const float GeoWaveDamageLow = 50f;
