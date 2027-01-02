@@ -52,19 +52,19 @@ namespace TeyvatEcho.Core.UI
 			bool showQCooldown = ep.SkillQCooldown > 0;
 			float topPad = (showECharge || showQCooldown) ? 44f : 26f;
 
-			// 位置与鼠标换算必须用「接口渲染矩阵的实际缩放」Main.UIScaleMatrix.M11，不能用 Main.UIScale：
-			// 实机（2027-01-02 19:10，tML 1.4.4 / 本机 UI 缩放 150%）：Main.UIScale≈2.15 而实际绘制缩放(UIScaleMatrix.M11)≈1.467
-			// （前者是后者的平方）。用 Main.UIScale 换算会让鼠标命中区/拖动整体错位 1.467 倍 —— 悬停偏右、右拖提前停住的根因。
-			float us = Main.UIScaleMatrix.M11;
-			if (us <= 0.01f) {
-				us = 1f;
-			}
+			// 坐标系（反编译 tModLoader 1.4.4 核实，2027-01-02 19:20）：
+			//   本层 InterfaceScaleType.UI → GameInterfaceLayer.Draw 先调 PlayerInput.SetZoom_UI()（除以 UIScale），
+			//   再用 Main.UIScaleMatrix（CreateScale(UIScale)）作为 SpriteBatch 变换，然后才调 DrawSelf。
+			//   所以绘制期间 Main.mouseX/mouseY 与 Main.screenWidth/screenHeight 已经是「UI 坐标」
+			//   （= 原始像素 / UIScale），与我们画 HUD 用的坐标系完全一致，不需要也不能再除以 UIScale。
+			//   （之前除以 us 是二次缩放：悬停/拖拽命中区被放大并偏到右下 1/UIScale 处、xMax 被压成半屏、
+			//    拖动位移只有鼠标的 1/UIScale —— 即"只能从某个点触发、拖不到右边"的根因。）
 			float totalW = EBarWidth + Gap + QBarWidth;
-			float screenW = Main.screenWidth / us;
-			float screenH = Main.screenHeight / us;
+			float screenW = Main.screenWidth;
+			float screenH = Main.screenHeight;
 			float x = ep.HudX >= 0f ? ep.HudX : (screenW - totalW) / 2f;
 			float y = ep.HudY >= 0f ? ep.HudY : EchoTuning.HudY;
-			Vector2 mouse = new Vector2(Main.mouseX, Main.mouseY) / us;
+			Vector2 mouse = new Vector2(Main.mouseX, Main.mouseY);
 
 			// 每帧钳制（防分辨率/UI 缩放变化后跑出屏幕）；窗口极窄 min>max 时用 Math.Min 保底到上限
 			float xMax = screenW - totalW - EchoTuning.HudDragMargin;
