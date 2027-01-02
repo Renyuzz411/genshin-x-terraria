@@ -22,10 +22,11 @@ namespace TeyvatEcho.Content.Skills
 		public void Cast(Player player, EchoPlayer ep)
 		{
 			float dir = Main.MouseWorld.X >= player.Center.X ? 1f : -1f;
-			// API 差异记录：卡片的 player.Bottom 在 tML 中是 Vector2（非 float，CS0019）；改用 position.Y + height（脚底 Y，语义同「底边对齐玩家脚底」）
-			Vector2 pos = new Vector2(player.Center.X - EchoTuning.TravelerTornadoWidth * 0.5f,
-				player.position.Y + player.height - EchoTuning.TravelerTornadoHeight);
-			Projectile.NewProjectile(player.GetSource_FromThis(), pos,
+			// API 事实：Projectile.NewProjectile 的 position 参数是“弹幕中心”（内部会 position = center - width/2, height/2）。
+			// 要龙卷风从玩家脚下发出：中心高度 = 脚底 - 高度/2 → 底边正好落在脚底（之前按左上角传 pos，结果整体被抬高了 7.5 格）。
+			float footY = player.position.Y + player.height;
+			Vector2 center = new Vector2(player.Center.X, footY - EchoTuning.TravelerTornadoHeight * 0.5f);
+			Projectile.NewProjectile(player.GetSource_FromThis(), center,
 				new Vector2(dir * EchoTuning.TravelerTornadoSpeed, 0f),
 				ModContent.ProjectileType<Proj_AnemoTornado>(), 0, 0f, player.whoAmI, dir, 0f);
 		}
