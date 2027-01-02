@@ -35,10 +35,11 @@ namespace TeyvatEcho.Content.Projectiles
 				return;
 			}
 
-			// 水平移动 + 阻挡检测（velocity.X == 0 表示已被挡，原地继续伤害）
+			// 水平移动 + 阻挡检测：
+			// 注意：tModLoader 会自动按 Projectile.velocity 移动弹幕位置（不能自己 position += velocity，否则 4px/帧）。
+			// 这里只在“下一帧位置”会被实心方块挡住时把 velocity 置零 → 原地继续伤害。
 			if (Projectile.velocity.X != 0f) {
-				float dir = Projectile.ai[0];
-				Vector2 next = Projectile.position + new Vector2(dir * EchoTuning.TravelerTornadoSpeed, 0f);
+				Vector2 next = Projectile.position + Projectile.velocity;
 				Rectangle blockArea = new Rectangle(
 					(int)next.X,
 					(int)(next.Y + EchoTuning.TravelerTornadoBlockHeight),
@@ -46,9 +47,6 @@ namespace TeyvatEcho.Content.Projectiles
 					Projectile.height - EchoTuning.TravelerTornadoBlockHeight);
 				if (HasSolid(blockArea)) {
 					Projectile.velocity = Vector2.Zero;
-				}
-				else {
-					Projectile.position = next;
 				}
 			}
 

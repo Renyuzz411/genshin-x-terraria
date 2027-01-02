@@ -48,7 +48,8 @@ namespace TeyvatEcho.Content.Skills
 			player.moveSpeed *= EchoTuning.TravelerVortexSlowMultiplier;
 
 			int holdTicks = timer - threshold;
-			if (holdTicks % EchoTuning.TravelerVortexHoldInterval == 0) {
+			// 每 0.5s 一跳（0,30,…,150 共 6 跳；到 3.0s 那帧只做终结爆发，不再多打一跳小伤害）
+			if (holdTicks < EchoTuning.TravelerVortexHoldMaxTicks && holdTicks % EchoTuning.TravelerVortexHoldInterval == 0) {
 				Burst(player, ep, EchoTuning.TravelerVortexHoldRadius,
 					EchoTuning.TravelerVortexDamage * EchoTuning.TravelerVortexHoldDamageRatio);
 			}
