@@ -16,7 +16,8 @@ namespace TeyvatEcho.Content.Skills
 	public class AnemoVortexSkill : ISkill
 	{
 		public SkillSlot Slot => SkillSlot.E;
-		public int CooldownTicks => EchoTuning.TravelerVortexCooldown;
+		// 冷却不在此处统一设置：短按爆发 / 长按终结爆发后再由 OnTick 进入冷却（8s / 10s），避免引导期间提前倒计时
+		public int CooldownTicks => 0;
 		public float EnergyCost => 0f;
 		public float EnergyCostFor(Player player, EchoPlayer ep) => 0f;
 
@@ -32,16 +33,17 @@ namespace TeyvatEcho.Content.Skills
 			int threshold = EchoTuning.TravelerVortexHoldThreshold;
 			if (timer <= threshold) {
 				if (!EchoSystem.SkillEKey.Current) {
-					Burst(player, ep, EchoTuning.TravelerVortexRadius, EchoTuning.TravelerVortexDamage); // 短按
+					// 短按：释放后进入 8s 冷却（Burst 内 C1 命中 ≥3 还会再减 2s）
+					ep.SkillECooldown = EchoTuning.TravelerVortexCooldown;
+					ep.SkillECooldownMax = EchoTuning.TravelerVortexCooldown;
+					Burst(player, ep, EchoTuning.TravelerVortexRadius, EchoTuning.TravelerVortexDamage);
 					timer = -1;
 					return;
 				}
 				if (timer < threshold) {
 					return;
 				}
-				// 进入长按：冷却改 10s
-				ep.SkillECooldown = EchoTuning.TravelerVortexHoldCooldown;
-				ep.SkillECooldownMax = EchoTuning.TravelerVortexHoldCooldown;
+				// timer == threshold 且仍按住 → 进入长按；此时不设冷却，等最后一段攻击后再进冷却
 			}
 
 			// 长按中：标记减速（实际在 EchoPlayer.PostUpdateRunSpeeds 里把 maxRunSpeed/accRunSpeed ×0.25）
@@ -57,7 +59,10 @@ namespace TeyvatEcho.Content.Skills
 			bool released = !EchoSystem.SkillEKey.Current;
 			bool expired = holdTicks >= EchoTuning.TravelerVortexHoldMaxTicks;
 			if (released || expired) {
-				Burst(player, ep, EchoTuning.TravelerVortexRadius, EchoTuning.TravelerVortexDamage); // 终结爆发
+				// 最后一段（终结爆发）之后才进入 10s 冷却
+				ep.SkillECooldown = EchoTuning.TravelerVortexHoldCooldown;
+				ep.SkillECooldownMax = EchoTuning.TravelerVortexHoldCooldown;
+				Burst(player, ep, EchoTuning.TravelerVortexRadius, EchoTuning.TravelerVortexDamage);
 				timer = -1;
 			}
 		}
