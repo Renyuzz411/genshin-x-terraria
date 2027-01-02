@@ -18,6 +18,13 @@ namespace TeyvatEcho.Core
 			return new Vector2(topLeft.X + 3.5f, topLeft.Y + 10f);
 		}
 
+		/// <summary>神像底座中心（tile 坐标）：底部中间格 (3, 19) 的中心 → 左上角 + (3.5, 19.5)。
+		/// 地面共鸣判定用它：PylonCenter 离地 10 格，玩家站在底座旁够不到（2027-01-02 实机反馈）。</summary>
+		public static Vector2 PylonBaseCenter(Point16 topLeft)
+		{
+			return new Vector2(topLeft.X + 3.5f, topLeft.Y + 19.5f);
+		}
+
 		/// <summary>玩家是否在任意一座已放置神像的 range 格内。</summary>
 		public static bool IsPlayerWithinAnyPylon(Player player, float range)
 		{

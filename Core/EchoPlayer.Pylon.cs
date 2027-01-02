@@ -46,7 +46,7 @@ namespace TeyvatEcho.Core
 			}
 		}
 
-		/// <summary>G 键：与 5 格内的神像共鸣（须激活旅行者契约）。</summary>
+		/// <summary>G 键：与 5 格内的神像共鸣（须激活旅行者契约）。距离按神像底座中心算（站在底座旁即可，不用跳/飞）。</summary>
 		public void TryResonate()
 		{
 			if (!FormActive || !FormRegistry.IsTraveler(ActiveFormKey)) {
@@ -62,7 +62,7 @@ namespace TeyvatEcho.Core
 				if (!world.HasPylon((TravelerElement)e)) {
 					continue;
 				}
-				float d = Vector2.Distance(playerTile, PylonSystem.PylonCenter(world.PylonByElement[e]));
+				float d = Vector2.Distance(playerTile, PylonSystem.PylonBaseCenter(world.PylonByElement[e]));
 				if (d <= best) {
 					best = d;
 					found = (TravelerElement)e;
