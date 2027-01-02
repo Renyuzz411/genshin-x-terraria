@@ -1,6 +1,7 @@
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using TeyvatEcho.Content.Items;
 using TeyvatEcho.Content.Items.Materials;
 using TeyvatEcho.Core;
 using TeyvatEcho.Data;
@@ -67,6 +68,9 @@ namespace TeyvatEcho.Content.NPCs
 
 			if (drop >= 0) {
 				Item.NewItem(npc.GetSource_Loot(), (int)npc.position.X, (int)npc.position.Y, npc.width, npc.height, drop);
+				if (npc.type == NPCID.MoonLordCore) {
+					Item.NewItem(npc.GetSource_Loot(), (int)npc.position.X, (int)npc.position.Y, npc.width, npc.height, ModContent.ItemType<StarSeaSeal>());
+				}
 				return;
 			}
 

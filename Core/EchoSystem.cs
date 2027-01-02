@@ -40,6 +40,10 @@ namespace TeyvatEcho.Core
 				"TeyvatEcho: Skill HUD",
 				() => { SkillHud.Draw(Main.spriteBatch); return true; },
 				InterfaceScaleType.UI));
+			layers.Insert(1, new LegacyGameInterfaceLayer(
+				"TeyvatEcho: Element Wheel",
+				() => { ElementWheel.Draw(Main.spriteBatch); return true; },
+				InterfaceScaleType.UI));
 		}
 	}
 }

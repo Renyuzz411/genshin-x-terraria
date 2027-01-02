@@ -4,7 +4,7 @@ Keybinds: {
 	ToggleForm.DisplayName: Toggle Form
 	SkillE.DisplayName: Skill E
 	SkillQ.DisplayName: Burst
-	ElementSwitch.DisplayName: Resonate with Statue
+	ElementSwitch.DisplayName: Resonate / Switch Element
 }
 
 Characters: {
@@ -23,6 +23,10 @@ UI: {
 		EChargeLabel: "E Charges {0}/{1}"
 		QCooldown: "Burst cooldown {0}s"
 	}
+	ElementWheel: {
+		Title: Switch Element
+		Footer: "Left-click to switch · press G to close"
+	}
 }
 
 Messages: {
@@ -36,6 +40,9 @@ Messages: {
 	ResonateDormant: "Resonated: {0} element (skill not yet awakened)"
 	TravelerNoElement: "You haven't resonated with any Statue yet, so elemental skills are unavailable."
 	TravelerDormant: "The {0} element you resonated with is not awakened yet."
+	SealObtained: "Obtained the Star-Sea Seal: press G away from a statue to open the element wheel and switch between awakened Anemo / Geo"
+	SwitchOk: "Switched to {0} element"
+	SwitchDormant: "The {0} element is not awakened yet, cannot switch"
 }
 
 Elements: {

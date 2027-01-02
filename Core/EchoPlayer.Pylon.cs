@@ -23,6 +23,7 @@ namespace TeyvatEcho.Core
 			}
 			UpdatePylonHeal();
 			TickTravelerTimers();
+			UpdateElementWheel();
 		}
 
 		/// <summary>20 格内有已放置神像时每秒回 40 HP（浮点累加器）；满血/失效/出界时累加器清零。</summary>
@@ -54,6 +55,11 @@ namespace TeyvatEcho.Core
 				CombatText.NewText(Player.getRect(), new Color(255, 210, 140), Language.GetTextValue("Mods.TeyvatEcho.Messages.ResonateNeedTraveler"));
 				return;
 			}
+			// M8-C：轮盘开着再按 G = 关闭轮盘（优先于共鸣）
+			if (ElementWheelOpen) {
+				CloseElementWheel();
+				return;
+			}
 
 			EchoWorld world = EchoWorld.Instance;
 			Vector2 playerTile = Player.Center / 16f;
@@ -70,7 +76,13 @@ namespace TeyvatEcho.Core
 				}
 			}
 			if (found == null) {
-				CombatText.NewText(Player.getRect(), new Color(255, 210, 140), Language.GetTextValue("Mods.TeyvatEcho.Messages.ResonateNoPylon"));
+				// M8-C：5 格内无神像时，持有星海旅印 → 打开元素轮盘；否则原提示
+				if (HasStarSeaSeal) {
+					OpenElementWheel();
+				}
+				else {
+					CombatText.NewText(Player.getRect(), new Color(255, 210, 140), Language.GetTextValue("Mods.TeyvatEcho.Messages.ResonateNoPylon"));
+				}
 				return;
 			}
 

@@ -20,15 +20,19 @@ namespace TeyvatEcho.Core
 		/// <summary>风涡长按进行中（每帧 ResetEffects 清零、长按 OnTick 置 true；PostUpdateRunSpeeds 用它套移速减速）。</summary>
 		public bool TravelerVortexHolding;
 
-		/// <summary>风涡长按的 75% 减速：移速上限/跑速乘 0.25（maxRunSpeed 等只能在 PostUpdateRunSpeeds 里改才生效，改 moveSpeed 只有 17→15 mph）。</summary>
+		/// <summary>移速修正：风涡长按 75% 减速（×0.25）；无元素被动 +10%（×1.1）。两者互斥（长按只发生在风元素）。</summary>
 		public override void PostUpdateRunSpeeds()
 		{
-			if (!TravelerVortexHolding) {
-				return;
+			if (TravelerVortexHolding) {
+				float mult = EchoTuning.TravelerVortexSlowMultiplier;
+				Player.maxRunSpeed *= mult;
+				Player.accRunSpeed *= mult;
 			}
-			float mult = EchoTuning.TravelerVortexSlowMultiplier;
-			Player.maxRunSpeed *= mult;
-			Player.accRunSpeed *= mult;
+			if (TravelerElementlessActive) {
+				float mult = 1f + EchoTuning.TravelerElementlessMoveBonus;
+				Player.maxRunSpeed *= mult;
+				Player.accRunSpeed *= mult;
+			}
 		}
 
 		/// <summary>Initialize 调用：清空所有旅行者运行时状态字段。</summary>

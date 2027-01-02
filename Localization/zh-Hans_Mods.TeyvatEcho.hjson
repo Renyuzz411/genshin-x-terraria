@@ -4,7 +4,7 @@ Keybinds: {
 	ToggleForm.DisplayName: 切换形态
 	SkillE.DisplayName: 技能 E
 	SkillQ.DisplayName: 大招
-	ElementSwitch.DisplayName: 与神像共鸣
+	ElementSwitch.DisplayName: 共鸣 / 切换元素
 }
 
 Characters: {
@@ -23,6 +23,10 @@ UI: {
 		EChargeLabel: "E 储存 {0}/{1}"
 		QCooldown: "大招冷却 {0}s"
 	}
+	ElementWheel: {
+		Title: 元素切换
+		Footer: "左键切换 · 再按 G 关闭"
+	}
 }
 
 Messages: {
@@ -36,6 +40,9 @@ Messages: {
 	ResonateDormant: "已共鸣：{0}元素（技能尚未觉醒）"
 	TravelerNoElement: 尚未与神像共鸣，无法使用元素技能
 	TravelerDormant: "已共鸣的{0}元素力量尚未觉醒"
+	SealObtained: "获得「星海旅印」：远离神像按 G 打开元素轮盘，可在已觉醒的风 / 岩元素间切换"
+	SwitchOk: "已切换：{0}元素"
+	SwitchDormant: "{0}元素力量尚未觉醒，无法切换"
 }
 
 Elements: {

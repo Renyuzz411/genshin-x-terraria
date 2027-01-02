@@ -98,6 +98,7 @@ namespace TeyvatEcho.Core
 			if (SkillQCooldown > 0) {
 				SkillQCooldown--;
 			}
+			ApplyTravelerPassives();
 			TickSkills();
 		}
 

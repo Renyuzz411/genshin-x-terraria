@@ -138,5 +138,15 @@ namespace TeyvatEcho.Data
 		/// <summary>C4 护盾：吸收最大生命 20%，持续 6s（360 帧）。</summary>
 		public const float TravelerShieldRatio = 0.2f;
 		public const int TravelerShieldDuration = 360;
+
+		// ---- M8-C 旅行者 · 无元素 / 未觉醒元素被动 + 星海旅印 ----
+		/// <summary>无元素（未与任何神像共鸣）被动：全伤害 +10%（DamageClass.Generic）。</summary>
+		public const float TravelerElementlessDamageBonus = 0.1f;
+
+		/// <summary>无元素被动：移速 +10%（PostUpdateRunSpeeds 里乘 maxRunSpeed / accRunSpeed）。</summary>
+		public const float TravelerElementlessMoveBonus = 0.1f;
+
+		/// <summary>未觉醒元素（雷/草/水/火/冰）共鸣被动：魔法伤害 +10%（DamageClass.Magic）。</summary>
+		public const float TravelerDormantMagicBonus = 0.1f;
 	}
 }

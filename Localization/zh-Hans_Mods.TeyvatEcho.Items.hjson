@@ -1,10 +1,10 @@
 Contract_Aether: {
 	DisplayName: 旅行者契约（空）
-	Tooltip: 装备到形态槽后按 V 激活；激活后可在神像 5 格内按 G 共鸣，并让采集掉率翻倍
+	Tooltip: "装备到形态槽后按 V 激活；激活后可在神像 5 格内按 G 共鸣，并让采集掉率翻倍；未与任何神像共鸣时获得 +10% 伤害与 +10% 移速"
 }
 Contract_Lumine: {
 	DisplayName: 旅行者契约（荧）
-	Tooltip: 装备到形态槽后按 V 激活；激活后可在神像 5 格内按 G 共鸣，并让采集掉率翻倍
+	Tooltip: "装备到形态槽后按 V 激活；激活后可在神像 5 格内按 G 共鸣，并让采集掉率翻倍；未与任何神像共鸣时获得 +10% 伤害与 +10% 移速"
 }
 
 PylonItem_Anemo: {
@@ -103,4 +103,9 @@ Mat_StarCore: {
 Mat_StarMoon: {
 	DisplayName: 月之命星
 	Tooltip: 在派蒙处可将命座提升至 C6（击败月亮领主掉落）
+}
+
+StarSeaSeal: {
+	DisplayName: 星海旅印
+	Tooltip: 击败月亮领主获得；持有后，激活旅行者契约并远离神像按 G 打开元素轮盘，可在已觉醒的风 / 岩元素间切换
 }
