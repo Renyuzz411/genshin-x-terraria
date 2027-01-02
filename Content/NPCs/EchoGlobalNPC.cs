@@ -18,6 +18,7 @@ namespace TeyvatEcho.Content.NPCs
 			if (Main.netMode == NetmodeID.MultiplayerClient) {
 				return;
 			}
+			TryDropStarMaterial(npc);
 			if (npc.friendly || npc.lifeMax <= 5 || npc.damage <= 0 || npc.type == NPCID.TargetDummy) {
 				return;
 			}
@@ -51,6 +52,57 @@ namespace TeyvatEcho.Content.NPCs
 
 			if (Main.rand.NextFloat() < chance * p.GetModPlayer<EchoPlayer>().GatheringDropMultiplier()) {
 				Item.NewItem(npc.GetSource_Loot(), (int)npc.position.X, (int)npc.position.Y, npc.width, npc.height, dropType);
+			}
+		}
+
+		/// <summary>M7 Boss 命星掉落 + 机械三王计数器（全房间发放齿轮的命星）。</summary>
+		private static void TryDropStarMaterial(NPC npc)
+		{
+			int drop = -1;
+			if (npc.type == NPCID.SkeletronHead) { drop = ModContent.ItemType<Mat_StarBroken>(); }        // C1 骷髅王
+			else if (npc.type == NPCID.WallofFlesh) { drop = ModContent.ItemType<Mat_StarTempered>(); }   // C2 血肉之墙
+			else if (npc.type == NPCID.Plantera) { drop = ModContent.ItemType<Mat_StarFlower>(); }       // C4 世纪之花
+			else if (npc.type == NPCID.Golem) { drop = ModContent.ItemType<Mat_StarCore>(); }            // C5 石巨人
+			else if (npc.type == NPCID.CultistBoss) { drop = ModContent.ItemType<Mat_StarMoon>(); }      // C6 拜月教徒
+
+			if (drop >= 0) {
+				Item.NewItem(npc.GetSource_Loot(), (int)npc.position.X, (int)npc.position.Y, npc.width, npc.height, drop);
+				return;
+			}
+
+			// C3 机械三王：毁灭者 / 双子魔眼（两只都倒下才算）/ 机械骷髅王，集齐 3 只发一次
+			int mechKey = -1;
+			if (npc.type == NPCID.TheDestroyer || npc.type == NPCID.SkeletronPrime) {
+				mechKey = npc.type;
+			}
+			else if (npc.type == NPCID.Retinazer || npc.type == NPCID.Spazmatism) {
+				bool otherTwinAlive = false;
+				for (int i = 0; i < Main.maxNPCs; i++) {
+					NPC other = Main.npc[i];
+					if (other.active && other.life > 0 && other.whoAmI != npc.whoAmI
+						&& (other.type == NPCID.Retinazer || other.type == NPCID.Spazmatism)) {
+						otherTwinAlive = true;
+						break;
+					}
+				}
+				if (!otherTwinAlive) {
+					mechKey = NPCID.Retinazer;
+				}
+			}
+			if (mechKey < 0) {
+				return;
+			}
+
+			EchoWorld world = EchoWorld.Instance;
+			if (!world.RegisterMechBossDefeat(mechKey)) {
+				return;
+			}
+			world.ResetMechBossDefeat();
+			for (int i = 0; i < Main.maxPlayers; i++) {
+				Player p = Main.player[i];
+				if (p.active) {
+					p.QuickSpawnItem(p.GetSource_FromThis(), ModContent.ItemType<Mat_StarGear>());
+				}
 			}
 		}
 	}

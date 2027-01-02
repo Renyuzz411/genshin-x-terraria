@@ -6,7 +6,10 @@ NextTipButton: 下一条
 BackButton: 返回
 MorePrompt: 需要我帮你做点什么？
 ConstellationButton: 命星系统
-ConstellationWIP: （命星系统尚未开放：需要先获得命星材料，将在后续版本加入。）
+ConstellationNeedContract: 你还没有把要提升的角色契约装备到形态槽里呢。把契约放进去，再来找我吧。
+ConstellationMax: "{0}的命座已经满级啦（C6）。"
+ConstellationMissing: "{0}现在是 C{1}，提升到 C{2} 需要「{3}」×1，你的背包里没有。"
+ConstellationUpgraded: "{0}的命座提升到了 C{1}！"
 Tips: {
 	Tip1: 制作七天神像需要：石头×100 + 地区特产×5 + 地区结晶×2。
 	Tip2: 胡桃契约可以在我的商店里买到（20 金）；把它放进右侧饰品栏最下面的形态槽，按 V 就能激活。

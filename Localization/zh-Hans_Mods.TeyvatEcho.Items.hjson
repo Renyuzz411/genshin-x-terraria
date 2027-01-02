@@ -79,3 +79,28 @@ PyroSpecial: {
 CryoSpecial: {
 	DisplayName: 冰雾花
 }
+
+Mat_StarBroken: {
+	DisplayName: 破碎的命星
+	Tooltip: 在派蒙处可将命座提升至 C1（击败骷髅王掉落）
+}
+Mat_StarTempered: {
+	DisplayName: 淬火的命星
+	Tooltip: 在派蒙处可将命座提升至 C2（击败血肉之墙掉落）
+}
+Mat_StarGear: {
+	DisplayName: 齿轮的命星
+	Tooltip: 在派蒙处可将命座提升至 C3（集齐机械三王掉落）
+}
+Mat_StarFlower: {
+	DisplayName: 花的命星
+	Tooltip: 在派蒙处可将命座提升至 C4（击败世纪之花掉落）
+}
+Mat_StarCore: {
+	DisplayName: 岩心的命星
+	Tooltip: 在派蒙处可将命座提升至 C5（击败石巨人掉落）
+}
+Mat_StarMoon: {
+	DisplayName: 月之命星
+	Tooltip: 在派蒙处可将命座提升至 C6（击败拜月教徒掉落）
+}

@@ -4,7 +4,9 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using TeyvatEcho.Content.Items;
+using TeyvatEcho.Content.Items.Materials;
 using TeyvatEcho.Core;
+using TeyvatEcho.Data;
 
 namespace TeyvatEcho.Content.NPCs
 {
@@ -113,7 +115,7 @@ namespace TeyvatEcho.Content.NPCs
 					shopName = "PaimonShop";
 				}
 				else {
-					Main.npcChatText = Language.GetTextValue("Mods.TeyvatEcho.NPCs.Paimon.ConstellationWIP");
+					Main.npcChatText = HandleConstellation();
 				}
 			}
 		}
@@ -127,6 +129,24 @@ namespace TeyvatEcho.Content.NPCs
 			}
 			ep.PaimonTipIndex = next;
 			return Language.GetTextValue("Mods.TeyvatEcho.NPCs.Paimon.Tips.Tip" + next);
+		}
+
+		/// <summary>M7「命星系统」：读形态槽契约 → 升 1 级（材料不足/满级/未装备分别给提示）。</summary>
+		private static string HandleConstellation()
+		{
+			UpgradeOutcome outcome = ConstellationUpgrade.TryUpgrade(Main.LocalPlayer, out string charKey, out int level, out StarMaterial need);
+			string charName = string.IsNullOrEmpty(charKey) ? "" : Language.GetTextValue("Mods.TeyvatEcho.Characters." + charKey);
+			switch (outcome) {
+				case UpgradeOutcome.NoContract:
+					return Language.GetTextValue("Mods.TeyvatEcho.NPCs.Paimon.ConstellationNeedContract");
+				case UpgradeOutcome.MaxLevel:
+					return Language.GetTextValue("Mods.TeyvatEcho.NPCs.Paimon.ConstellationMax", charName);
+				case UpgradeOutcome.MissingMaterial:
+					return Language.GetTextValue("Mods.TeyvatEcho.NPCs.Paimon.ConstellationMissing",
+						charName, level, level + 1, Lang.GetItemNameValue(StarItems.ItemType(need)));
+				default:
+					return Language.GetTextValue("Mods.TeyvatEcho.NPCs.Paimon.ConstellationUpgraded", charName, level);
+			}
 		}
 
 		public override void AddShops()

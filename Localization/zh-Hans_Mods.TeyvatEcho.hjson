@@ -7,6 +7,13 @@ Keybinds: {
 	ElementSwitch.DisplayName: 与神像共鸣
 }
 
+Characters: {
+	traveler: 旅行者
+	hutao: 胡桃
+	ganyu: 甘雨
+	furina: 芙宁娜
+}
+
 UI: {
 	Hud: {
 		SkillELabel: E 技能

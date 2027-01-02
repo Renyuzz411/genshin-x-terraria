@@ -6,7 +6,10 @@ NextTipButton: Next tip
 BackButton: Back
 MorePrompt: What do you need?
 ConstellationButton: Constellations
-ConstellationWIP: (Constellations are not available yet. Stellar materials will be added in a future update.)
+ConstellationNeedContract: "You haven't equipped that character's Contract in the Form slot yet. Equip it, then come back!"
+ConstellationMax: "{0}'s Constellation is already maxed out (C6)."
+ConstellationMissing: "{0} is currently C{1}. Raising it to C{2} needs one '{3}', which you don't have in your inventory."
+ConstellationUpgraded: "{0}'s Constellation has been raised to C{1}!"
 Tips: {
 	Tip1: To craft a Statue of The Seven you need: Stone x100 + Regional Specialty x5 + Regional Crystal x2.
 	Tip2: You can buy the Hu Tao Contract in my shop (20 gold). Put it in the Form slot at the bottom of the accessory column and press V to activate.

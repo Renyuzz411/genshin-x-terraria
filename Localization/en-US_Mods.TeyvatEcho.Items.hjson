@@ -79,3 +79,28 @@ PyroSpecial: {
 CryoSpecial: {
 	DisplayName: Mist Flower
 }
+
+Mat_StarBroken: {
+	DisplayName: Shattered Star
+	Tooltip: "Used at Paimon to raise a Constellation to C1 (drops from Skeletron)"
+}
+Mat_StarTempered: {
+	DisplayName: Tempered Star
+	Tooltip: "Used at Paimon to raise a Constellation to C2 (drops from the Wall of Flesh)"
+}
+Mat_StarGear: {
+	DisplayName: Gearbound Star
+	Tooltip: "Used at Paimon to raise a Constellation to C3 (drops from the three Mechanical Bosses)"
+}
+Mat_StarFlower: {
+	DisplayName: Blossom Star
+	Tooltip: "Used at Paimon to raise a Constellation to C4 (drops from Plantera)"
+}
+Mat_StarCore: {
+	DisplayName: Bedrock Core Star
+	Tooltip: "Used at Paimon to raise a Constellation to C5 (drops from Golem)"
+}
+Mat_StarMoon: {
+	DisplayName: Lunar Star
+	Tooltip: "Used at Paimon to raise a Constellation to C6 (drops from the Lunatic Cultist)"
+}
