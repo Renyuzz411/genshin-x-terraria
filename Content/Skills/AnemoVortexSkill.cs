@@ -44,8 +44,8 @@ namespace TeyvatEcho.Content.Skills
 				ep.SkillECooldownMax = EchoTuning.TravelerVortexHoldCooldown;
 			}
 
-			// 长按中
-			player.moveSpeed *= EchoTuning.TravelerVortexSlowMultiplier;
+			// 长按中：标记减速（实际在 EchoPlayer.PostUpdateRunSpeeds 里把 maxRunSpeed/accRunSpeed ×0.25）
+			ep.TravelerVortexHolding = true;
 
 			int holdTicks = timer - threshold;
 			// 每 0.5s 一跳（0,30,…,150 共 6 跳；到 3.0s 那帧只做终结爆发，不再多打一跳小伤害）

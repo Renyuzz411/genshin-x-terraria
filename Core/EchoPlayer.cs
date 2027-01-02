@@ -87,6 +87,7 @@ namespace TeyvatEcho.Core
 		public override void ResetEffects()
 		{
 			// 每帧临时修正的清理位。M10 处理胡桃 E 扣血 / 芙宁娜扣血规则时在此补齐
+			TravelerVortexHolding = false;
 		}
 
 		public override void PostUpdateEquips()

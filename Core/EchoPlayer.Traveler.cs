@@ -10,6 +10,20 @@ namespace TeyvatEcho.Core
 		public int TravelerResonanceWindow;
 		public int TravelerC6Cooldown;
 
+		/// <summary>风涡长按进行中（每帧 ResetEffects 清零、长按 OnTick 置 true；PostUpdateRunSpeeds 用它套移速减速）。</summary>
+		public bool TravelerVortexHolding;
+
+		/// <summary>风涡长按的 75% 减速：移速上限/跑速乘 0.25（maxRunSpeed 等只能在 PostUpdateRunSpeeds 里改才生效，改 moveSpeed 只有 17→15 mph）。</summary>
+		public override void PostUpdateRunSpeeds()
+		{
+			if (!TravelerVortexHolding) {
+				return;
+			}
+			float mult = EchoTuning.TravelerVortexSlowMultiplier;
+			Player.maxRunSpeed *= mult;
+			Player.accRunSpeed *= mult;
+		}
+
 		/// <summary>旅行者命座等级 0~6（空/荧共用 "traveler" 键）。</summary>
 		public int TravelerConstellation()
 		{
